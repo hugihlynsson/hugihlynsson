@@ -20,6 +20,7 @@ h1,h2,p{margin:0}
 h1,h2,.big{font-weight:700;letter-spacing:-.055em;line-height:.88}
 p{text-wrap:pretty}
 img{display:block;width:100%;height:100%;object-fit:cover}
+picture{display:contents}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .stage{--p:0;position:relative}
@@ -37,7 +38,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* opening and Iceland: a title between two layers of one photo */
 .deep{height:230vh}
 .world{position:absolute;left:50%;top:0;width:max(100vw,86.5svh);aspect-ratio:3/4;transform:translate3d(-50%,calc(var(--p)*var(--pan)),0)}
-.world>img{position:absolute;inset:0 0 auto;height:auto}
+.world img{position:absolute;inset:0 0 auto;height:auto}
 .world>.fg{will-change:transform}
 .sky{position:absolute;inset:0 0 auto;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
 .sky h1,.sky h2{width:100vw;text-align:center;transform:translate3d(0,calc(var(--p)*75%),0)}
@@ -97,6 +98,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #blom .film:after{background:linear-gradient(#5a102026,#5a10201a)}
 #blom h2{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:6svh;color:#fff;font-size:34vw;text-shadow:0 2px 60px #5a102080;pointer-events:none;transform:scale(calc(.82 + .18*var(--e)))}
 @media(max-width:700px){#blom h2{font-size:40vw}}
+
+/* phones: the films wait for a tap, and the sound button waits for the films */
+.spila{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:#fff;color:var(--wine);font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 20px #0004}
+.spila:before{content:"";border:solid #0000;border-width:7px 0 7px 12px;border-left-color:var(--red)}
+#blom .spila{top:66%}#sopi .spila{top:61%}.kyrr .hljod{display:none}
 
 /* the marathon film sits among the photos */
 .hlaup{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:clamp(14px,1.6vw,26px)}
@@ -275,7 +281,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage deep hreint" id="januar" data-name="Janúar" data-bg="#4a4a78" data-ink="#ffffff" data-snow="1" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:23vw;--fm:28vw;--sky:23%">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/skautar.jpg" alt="Vakur og Eyja á skautum í snjókomu undir ljósaseríum">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/skautar.avif"><img loading="lazy" src="photos/skautar.jpg" alt="Vakur og Eyja á skautum í snjókomu undir ljósaseríum"></picture>
   <div class="sky"><h2>Janúar</h2></div>
  </div></div>
 </section>
@@ -286,7 +292,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 </section>
 
 <section class="stage part" id="leyndo" data-bg="#4f6b2c" data-snow="0" data-rest=".8"><div class="pin">
- <button class="ph" style="--r:-12deg"><img loading="lazy" src="photos/sonar.jpg" alt="Sónarmynd á kaffihúsaborði með tveimur snúðum"></button>
+ <button class="ph" style="--r:-12deg"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sonar.avif"><img loading="lazy" src="photos/sonar.jpg" alt="Sónarmynd á kaffihúsaborði með tveimur snúðum"></picture></button>
  <h2><span>Lítill</span> <span>leynisnúður</span></h2>
  <p>Lítill sænskur bulle á leiðinni!</p>
 </div></section>
@@ -300,7 +306,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage deep" id="skogur" data-name="Febrúar" data-bg="#ffffff" data-snow="1" data-rest="0" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/brekka.jpg" alt="Vakur og Eyja efst í snævi þakinni brekku með skóg í baksýn">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/brekka.avif"><img loading="lazy" src="photos/brekka.jpg" alt="Vakur og Eyja efst í snævi þakinni brekku með skóg í baksýn"></picture>
   <div class="sky"><h2>Febrúar</h2><canvas class="fjuk" aria-hidden="true"></canvas></div>
   <img class="fg" loading="lazy" src="photos/brekka-fram.webp" alt="">
  </div></div>
@@ -312,7 +318,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
  <p>Vakur á bretti, Eyja á skíðum. Við fórum líka oft á skíði í brekkunni í hverfinu.</p>
  <button class="hljod" aria-pressed="false">Kveikja á hljóði</button>
 </div></div>
-<button class="ph eftir"><img loading="lazy" src="photos/faeriband.jpg" alt="Eyja skellihlæjandi og Vakur með skíðagleraugu á færibandinu upp brekkuna"></button></section>
+<button class="ph eftir"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/faeriband.avif"><img loading="lazy" src="photos/faeriband.jpg" alt="Eyja skellihlæjandi og Vakur með skíðagleraugu á færibandinu upp brekkuna"></picture></button></section>
 
 <section class="stage kafli" data-flow data-bg="#cfe0ec" data-ink="#1c2748" data-snow="1" data-rest=".5">
  <div class="inng"><h2>Skíði, skautar og stórar fréttir</h2><p>Í febrúar sögðu Vakur og Eyja frá því að þau ættu von á systkini.</p></div>
@@ -320,7 +326,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 </section>
 
 <section class="stage part" id="vor" data-name="Mars" data-bg="#2f74cf" data-snow="0" data-rest=".8"><div class="pin">
- <button class="ph" style="--r:14deg"><img loading="lazy" src="photos/bryggja.jpg" alt="Julia, Vakur og Eyja á hellulagðri bryggju undir heiðbláum himni"></button>
+ <button class="ph" style="--r:14deg"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/bryggja.avif"><img loading="lazy" src="photos/bryggja.jpg" alt="Julia, Vakur og Eyja á hellulagðri bryggju undir heiðbláum himni"></picture></button>
  <h2><span>Svo kom</span> <span>vorið</span></h2>
  <p>Göngutúr við kanalinn í hverfinu. Högna var með í för, bara ekki komin út ennþá.</p>
 </div></section>
@@ -331,7 +337,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 </section>
 
 <section class="stage" data-flow data-bg="#6b35a6" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
- <button class="ph t34" style="grid-column:1/8;--s:50px"><img loading="lazy" src="photos/vidurkenning.jpg" alt="Julia brosir á sviði með innrammaða viðurkenningu"></button>
+ <button class="ph t34" style="grid-column:1/8;--s:50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/vidurkenning.avif"><img loading="lazy" src="photos/vidurkenning.jpg" alt="Julia brosir á sviði með innrammaða viðurkenningu"></picture></button>
  <div class="stack" style="grid-column:8/13;margin-top:14vw"><div class="big">Smá stopp á Íslandi fyrir SVEF</div><p></p></div>
 </div></section>
 
@@ -347,7 +353,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage deep hreint" id="afmaeli" data-bg="#0d0a09" data-ink="#ffffff" data-snow="0" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:14.5vw;--fm:16vw;--sky:26%">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/afmaeli.jpg" alt="Vakur blæs á kertin á afmæliskökunni í myrkri">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/afmaeli.avif"><img loading="lazy" src="photos/afmaeli.jpg" alt="Vakur blæs á kertin á afmæliskökunni í myrkri"></picture>
   <div class="sky"><h2>Húrra, Vakur!</h2></div>
  </div><p class="note">Kaka í rúmið á afmælisdaginn. Orðinn 10 ára!</p></div>
 </section>
@@ -360,24 +366,24 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 <section class="stage" id="sf" data-flow data-bg="#f3efe9" data-ink="#3a1009" data-snow="0" data-rest=".5">
  <h2>Jobba jobba!</h2>
  <div class="duo">
-  <div class="tilt"><button class="ph"><img loading="lazy" src="photos/sf-ganga.jpg" alt="Vinnufélagar á göngu undir trjám í sólinni"></button></div>
-  <div class="tilt"><button class="ph"><img loading="lazy" src="photos/sf-gata.jpg" alt="Brosandi maður bendir á auglýsingaskilti á götuhorni í San Francisco"></button></div>
+  <div class="tilt"><button class="ph"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sf-ganga.avif"><img loading="lazy" src="photos/sf-ganga.jpg" alt="Vinnufélagar á göngu undir trjám í sólinni"></picture></button></div>
+  <div class="tilt"><button class="ph"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sf-gata.avif"><img loading="lazy" src="photos/sf-gata.jpg" alt="Brosandi maður bendir á auglýsingaskilti á götuhorni í San Francisco"></picture></button></div>
  </div>
  <div class="fog"></div>
  <p class="say">San Francisco með Sana.</p>
 </section>
 
 <section class="stage" data-flow data-bg="#f3efe9" data-ink="#3a1009" data-snow="0" data-rest=".5"><div class="wrap col" style="padding-top:0">
- <button class="ph t34 half" style="grid-column:1/8;--s:50px"><img loading="lazy" src="photos/sjor.jpg" alt="Vinnufélagar borða saman við langborð við sjóinn"></button>
- <button class="ph t34 half" style="grid-column:8/13;margin-top:14vw;--s:-120px"><img loading="lazy" src="photos/hadegi.jpg" alt="Vinnufélagar við hringborð á veitingastað"></button>
+ <button class="ph t34 half" style="grid-column:1/8;--s:50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sjor.avif"><img loading="lazy" src="photos/sjor.jpg" alt="Vinnufélagar borða saman við langborð við sjóinn"></picture></button>
+ <button class="ph t34 half" style="grid-column:8/13;margin-top:14vw;--s:-120px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/hadegi.avif"><img loading="lazy" src="photos/hadegi.jpg" alt="Vinnufélagar við hringborð á veitingastað"></picture></button>
  <div class="stack" style="grid-column:1/7;margin-top:9vw"><div class="big" style="color:#e04a22">Working hard or hardly working?</div><p></p></div>
 </div></section>
 
 <section class="stage" data-flow data-bg="#e0522a" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
- <button class="ph t34" style="grid-column:1/9;--s:40px"><img loading="lazy" src="photos/marathon.jpg" alt="Hugi veifar á hlaupum í miðri borg"></button>
+ <button class="ph t34" style="grid-column:1/9;--s:40px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/marathon.avif"><img loading="lazy" src="photos/marathon.jpg" alt="Hugi veifar á hlaupum í miðri borg"></picture></button>
  <div class="stack" style="grid-column:9/13;margin-top:12vw"><div class="big">42,2 kílómetrar og samt brosandi (amk fyrstu 20km eða svo)</div><p>Hugi hljóp maraþon í Stokkhólmi í lok maí með stórgóðum árangri.</p></div>
  <div class="hlaup" style="grid-column:1/7;--s:30px"><div class="film" data-film="hlaup"><video muted loop playsinline preload="none" aria-label="Hugi hleypur hjá, veifar og hlær, og krakkarnir fagna við brautina"></video></div><button class="hljod" aria-pressed="false">Kveikja á hljóði</button></div>
- <button class="ph t34" style="grid-column:7/13;margin-top:14vw;--s:-60px"><img loading="lazy" src="photos/mark.jpg" alt="Eyja og Hugi með medalíu eftir hlaupið"></button>
+ <button class="ph t34" style="grid-column:7/13;margin-top:14vw;--s:-60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/mark.avif"><img loading="lazy" src="photos/mark.jpg" alt="Eyja og Hugi með medalíu eftir hlaupið"></picture></button>
 </div></section>
 
 <section class="stage kafli" data-name="Júní" data-flow data-bg="#dfeab8" data-ink="#24401f" data-snow="0" data-rest=".5">
@@ -394,24 +400,24 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage deep" id="island" data-bg="#f2c12e" data-ink="#1c2748" data-snow="0" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/fjall.jpg" alt="Snævi þakin fjöll, gular sóleyjar og lúpína">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/fjall.avif"><img loading="lazy" src="photos/fjall.jpg" alt="Snævi þakin fjöll, gular sóleyjar og lúpína"></picture>
   <div class="sky"><h2>Ísland</h2></div>
   <img class="fg" loading="lazy" src="photos/fjall-fram.webp" alt="">
  </div><p class="note">Vakur og Eyja fóru heim til Íslands í sumar meðan foreldrarnir kláruðu að baka barn og flytja í nýja íbúð. Ömmur og afar á Íslandi tóku vel á móti þeim.</p></div>
 </section>
 
 <section class="stage" data-flow data-bg="#f2c12e" data-ink="#1c2748" data-snow="0" data-rest=".5"><div class="wrap col">
- <button class="ph t32" style="grid-column:1/10;--s:60px"><img loading="lazy" src="photos/batur.jpg" alt="Vakur og Eyja brosandi við borð um borð í ferju"></button>
- <button class="ph t34 half" style="grid-column:2/6;--s:-90px"><img loading="lazy" src="photos/dyna.jpg" alt="Sólbað á dýnu úti í garði"></button>
- <button class="ph t34 half" style="grid-column:7/13;margin-top:-10vw;--s:150px"><img loading="lazy" src="photos/gluggi.jpg" alt="Útsýni yfir Eyjafjörð út um stofuglugga"></button>
+ <button class="ph t32" style="grid-column:1/10;--s:60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/batur.avif"><img loading="lazy" src="photos/batur.jpg" alt="Vakur og Eyja brosandi við borð um borð í ferju"></picture></button>
+ <button class="ph t34 half" style="grid-column:2/6;--s:-90px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/dyna.avif"><img loading="lazy" src="photos/dyna.jpg" alt="Sólbað á dýnu úti í garði"></picture></button>
+ <button class="ph t34 half" style="grid-column:7/13;margin-top:-10vw;--s:150px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/gluggi.avif"><img loading="lazy" src="photos/gluggi.jpg" alt="Útsýni yfir Eyjafjörð út um stofuglugga"></picture></button>
 </div></section>
 
 <section class="stage" id="heima" data-name="Júlí" data-flow data-bg="#141a42" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
  <h2 style="grid-column:1/-1;font-size:min(15.5vw,220px);margin-left:-.05em">Nýtt heimili</h2>
- <div class="lamp" style="grid-column:1/8;margin-top:1vw;--s:40px"><button class="ph t34"><img loading="lazy" src="photos/ibud.jpg" alt="Hillur með bókum, skrifborð og stóll í nýju íbúðinni"></button></div>
+ <div class="lamp" style="grid-column:1/8;margin-top:1vw;--s:40px"><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/ibud.avif"><img loading="lazy" src="photos/ibud.jpg" alt="Hillur með bókum, skrifborð og stóll í nýju íbúðinni"></picture></button></div>
  <div class="stack" style="grid-column:8/13;margin-top:12vw"><div class="big">Draumahillurnar hans Huga komnar í hús</div><p>Við fluttum í nýja íbúð í Stokkhólmi á árinu og erum búin að koma okkur vel fyrir.</p><button class="rofi" aria-pressed="false"><i></i><span>Kveikja</span></button></div>
  <div class="stack kaffi" style="grid-column:1/6;margin-top:12vw"><div class="big">Tilbúin fyrir einn í viðbót</div><p>Sófinn kominn á sinn stað og bara beðið eftir Högnu.</p></div>
- <button class="ph t34" style="grid-column:6/13;margin-top:7vw;--s:70px"><img loading="lazy" src="photos/stofa.jpg" alt="Björt stofa með ljósum sófa og svörtum vegglampa"></button>
+ <button class="ph t34" style="grid-column:6/13;margin-top:7vw;--s:70px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/stofa.avif"><img loading="lazy" src="photos/stofa.jpg" alt="Björt stofa með ljósum sófa og svörtum vegglampa"></picture></button>
 </div></section>
 
 <section class="stage kafli" data-flow data-bg="#f7c9a3" data-ink="#4d0b14" data-snow="0" data-rest=".5">
@@ -421,15 +427,15 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage" id="hogna" data-bg="#7d1420" data-snow="0" data-rest="1"><div class="pin">
  <div class="roll" role="img" aria-label="Fjögur verða fimm"><div>4</div><div>5</div></div>
- <div class="iris"><button class="see"><img loading="lazy" src="photos/hogna-faedd.jpg" alt="Julia horfir á Högnu nýfædda"></button></div>
+ <div class="iris"><button class="see"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/hogna-faedd.avif"><img loading="lazy" src="photos/hogna-faedd.jpg" alt="Julia horfir á Högnu nýfædda"></picture></button></div>
  <h2>Velkomin í heiminn, elsku Högna</h2>
 </div></section>
 
 <section class="stage" data-flow data-bg="#7d1420" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
- <button class="ph t32" style="grid-column:1/-1;--s:30px"><img loading="lazy" src="photos/faeding.jpg" alt="Julia með Högnu nýfædda í fanginu"></button>
+ <button class="ph t32" style="grid-column:1/-1;--s:30px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/faeding.avif"><img loading="lazy" src="photos/faeding.jpg" alt="Julia með Högnu nýfædda í fanginu"></picture></button>
  <div class="stack" style="grid-column:1/6;margin-top:7vw"><div class="big">23. júlí</div><p>Dagurinn sem allt breyttist, og allt varð eins og það átti að vera. Lóa frænka var viðstödd fæðinguna og tók þessar æðislegu myndir.</p></div>
- <button class="ph t32" style="grid-column:6/13;margin-top:5vw;--s:60px"><img loading="lazy" src="photos/foreldrar.jpg" alt="Hugi og Julia horfa á Högnu"></button>
- <button class="ph t34" style="grid-column:1/8;margin-top:5vw;--s:40px"><img loading="lazy" src="photos/systkini-hogna.jpg" alt="Vakur og Eyja hitta Högnu í fyrsta sinn"></button>
+ <button class="ph t32" style="grid-column:6/13;margin-top:5vw;--s:60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/foreldrar.avif"><img loading="lazy" src="photos/foreldrar.jpg" alt="Hugi og Julia horfa á Högnu"></picture></button>
+ <button class="ph t34" style="grid-column:1/8;margin-top:5vw;--s:40px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/systkini-hogna.avif"><img loading="lazy" src="photos/systkini-hogna.jpg" alt="Vakur og Eyja hitta Högnu í fyrsta sinn"></picture></button>
  <div class="stack" style="grid-column:8/13;margin-top:14vw"><div class="big">Stóri bróðir og stóra systir</div><p>Vakur og Eyja að hitta litlu systur í fyrsta skipti.</p></div>
 </div></section>
 
@@ -440,10 +446,10 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage" data-flow data-bg="#7d1420" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
  <div class="hlaup vidmynd" style="grid-column:1/-1;margin-bottom:7vw"><div class="film" data-film="hogna-sefur" data-breitt><video muted loop playsinline preload="none" aria-label="Högna nýfædd, sofandi undir mjúku teppi"></video></div></div>
- <button class="ph t34 half" style="grid-column:1/6;--s:120px"><img loading="lazy" src="photos/hogna-kaffi.jpg" alt="Julia með Högnu í fanginu og appelsínugulan drykk í glasi"></button>
+ <button class="ph t34 half" style="grid-column:1/6;--s:120px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/hogna-kaffi.avif"><img loading="lazy" src="photos/hogna-kaffi.jpg" alt="Julia með Högnu í fanginu og appelsínugulan drykk í glasi"></picture></button>
  <div class="stack" style="grid-column:7/13;margin-top:14vw"><div class="big">Hápunktur ársins, og engin samkeppni</div><p>Góðir gestir komu að heimsækja hana og vera með okkur á þessum fallega tíma.</p></div>
- <button class="ph t34 half right" style="grid-column:7/11;margin-top:-9vw;--s:-110px"><img loading="lazy" src="photos/vagn.jpg" alt="Sumarganga með barnavagninn"></button>
- <button class="ph t34" style="grid-column:2/12;margin-top:7vw;--s:30px"><img loading="lazy" src="photos/fadmur.jpg" alt="Julia með öll þrjú börnin í fanginu"></button>
+ <button class="ph t34 half right" style="grid-column:7/11;margin-top:-9vw;--s:-110px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/vagn.avif"><img loading="lazy" src="photos/vagn.jpg" alt="Sumarganga með barnavagninn"></picture></button>
+ <button class="ph t34" style="grid-column:2/12;margin-top:7vw;--s:30px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/fadmur.avif"><img loading="lazy" src="photos/fadmur.jpg" alt="Julia með öll þrjú börnin í fanginu"></picture></button>
 </div></section>
 
 <section class="stage deep hreint" id="agust" data-name="Ágúst" data-bg="#2d6e8e" data-ink="#ffffff" data-snow="0" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:26vw;--fm:33vw;--sky:25%">
@@ -470,7 +476,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage deep" id="haust" data-name="Október" data-bg="#f2a922" data-ink="#3a1405" data-snow="0" data-leaves="1" data-rest=".1" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/haust.jpg" alt="Högnu lyft hátt upp undir gulum hlyni">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/haust.avif"><img loading="lazy" src="photos/haust.jpg" alt="Högnu lyft hátt upp undir gulum hlyni"></picture>
   <div class="sky"><h2>Haust</h2></div>
   <canvas class="fjuk" aria-hidden="true"></canvas>
   <img class="fg" loading="lazy" src="photos/haust-fram.webp" alt="">
@@ -478,12 +484,12 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 </section>
 
 <section class="stage" data-flow data-bg="#f2a922" data-ink="#3a1405" data-snow="0" data-leaves="1" data-rest=".5"><div class="wrap col">
- <button class="ph t34" style="grid-column:1/8;--s:50px"><img loading="lazy" src="photos/laufvagn.jpg" alt="Högna í vagninum með gul haustlauf allt um kring"></button>
+ <button class="ph t34" style="grid-column:1/8;--s:50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/laufvagn.avif"><img loading="lazy" src="photos/laufvagn.jpg" alt="Högna í vagninum með gul haustlauf allt um kring"></picture></button>
  <div class="stack" style="grid-column:8/13;margin-top:14vw"><div class="big">Fyrsta haustið hennar Högnu</div><p>Hún lá í vagninum og fylgdist með laufunum falla.</p></div>
- <button class="ph t34 half" style="grid-column:2/7;margin-top:3vw;--s:-60px"><img loading="lazy" src="photos/grasker2.jpg" alt="Eyja við fullan vagn af graskerum"></button>
- <button class="ph t34 half" style="grid-column:7/13;margin-top:-9vw;--s:110px"><img loading="lazy" src="photos/blom.jpg" alt="Eyja með skólatöskuna að skoða blómvendi"></button>
+ <button class="ph t34 half" style="grid-column:2/7;margin-top:3vw;--s:-60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/grasker2.avif"><img loading="lazy" src="photos/grasker2.jpg" alt="Eyja við fullan vagn af graskerum"></picture></button>
+ <button class="ph t34 half" style="grid-column:7/13;margin-top:-9vw;--s:110px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/blom.avif"><img loading="lazy" src="photos/blom.jpg" alt="Eyja með skólatöskuna að skoða blómvendi"></picture></button>
  <div class="stack" style="grid-column:1/6;margin-top:12vw"><div class="big">Kíktum til Íslands og hittum Unu (og ansi marga aðra)</div></div>
- <button class="ph t34 half right" style="grid-column:7/12;margin-top:5vw;--s:-50px"><img loading="lazy" src="photos/bangsi.jpg" alt="Högna í bangsagalla, í fangi við skærgulan trefil"></button>
+ <button class="ph t34 half right" style="grid-column:7/12;margin-top:5vw;--s:-50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/bangsi.avif"><img loading="lazy" src="photos/bangsi.jpg" alt="Högna í bangsagalla, í fangi við skærgulan trefil"></picture></button>
 </div></section>
 
 <section class="stage kafli afram" data-flow data-bg="#f2a922" data-ink="#3a1405" data-snow="0" data-leaves="1" data-rest=".5">
@@ -504,20 +510,20 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
  <svg class="land mid" viewBox="0 0 5760 500" aria-hidden="true"><use href="#m"/><use href="#m" x="1440"/><use href="#m" x="2880"/><use href="#m" x="4320"/></svg>
  <div class="track">
   <div class="txt"><h2>Tveir<br>á Ítalíu</h2><p>Vakur og Hugi fóru saman í 10 ára afmælis feðgaferð til Ítalíu, með viðkomu í Zürich.</p></div>
-  <figure style="--r:-2deg"><figcaption>Fyrst Zürich</figcaption><button class="ph t34"><img src="photos/zurich.jpg" loading="lazy" alt="Vakur með bakpoka við sporvagn í Zürich"></button></figure>
-  <figure style="--t:13svh;--r:1.5deg"><figcaption>Heimili súkkulaðsins</figcaption><button class="ph t34"><img src="photos/sukkuladihus.jpg" loading="lazy" alt="Vakur með útbreiddan faðm fyrir framan súkkulaðisafn Lindt"></button></figure>
-  <figure style="--t:7svh;--r:-1deg"><figcaption>Smakkað af brunninum</figcaption><button class="ph t34"><img src="photos/sukkuladi.jpg" loading="lazy" alt="Vakur smakkar súkkulaði við stóran súkkulaðibrunn"></button></figure>
-  <figure style="--t:14svh;--r:1.5deg"><figcaption>Snitsel handa öllum</figcaption><button class="ph t34"><img src="photos/snitsel.jpg" loading="lazy" alt="Vakur með snitsel og franskar á veitingastað í Zürich"></button></figure>
-  <figure class="breid" style="--t:16svh;--r:1deg"><figcaption>Palermo í ljósaskiptunum</figcaption><button class="ph t32"><img src="photos/palermo2.jpg" loading="lazy" alt="Vakur við höfnina í Palermo undir bleikum himni"></button></figure>
-  <figure style="--t:8svh;--r:-1.5deg"><figcaption>Pítsa, auðvitað</figcaption><button class="ph t34"><img src="photos/pitsa.jpg" loading="lazy" alt="Vakur borðar pítsu við rauðan vegg"></button></figure>
-  <figure style="--t:13svh;--r:2deg"><figcaption>Og svo önnur pítsa</figcaption><button class="ph t34"><img src="photos/pitsa2.jpg" loading="lazy" alt="Vakur sker pítsu á veitingastað úti á götu að kvöldi"></button></figure>
-  <figure style="--t:12svh;--r:1.5deg"><figcaption>Bleikasti himinn ársins</figcaption><button class="ph t34"><img src="photos/palermo.jpg" loading="lazy" alt="Vakur brosir undir bleikum kvöldhimni"></button></figure>
-  <figure style="--t:7svh;--r:-1deg"><figcaption>Svo áfram á blæjubíl</figcaption><button class="ph t34"><img src="photos/blaeja.jpg" loading="lazy" alt="Vakur og Hugi brosandi í blæjubíl undir heiðbláum himni"></button></figure>
-  <figure style="--t:13svh;--r:2deg"><figcaption>Beint út í öldurnar</figcaption><button class="ph t34"><img src="photos/oldur.jpg" loading="lazy" alt="Skælbrosandi í öldunum á ströndinni"></button></figure>
-  <figure style="--t:8svh;--r:-1.5deg"><figcaption>Skipstjórinn</figcaption><button class="ph t34"><img src="photos/sigling.jpg" loading="lazy" alt="Vakur við stýrið á seglbáti með kastala í baksýn"></button></figure>
-  <figure style="--t:13svh;--r:1.5deg"><figcaption>Morgunkaffi</figcaption><button class="ph t34"><img src="photos/morgunkaffi.jpg" loading="lazy" alt="Hugi drekkur kaffi við lítið borð í þröngri götu"></button></figure>
-  <figure style="--t:7svh;--r:-1deg"><figcaption>Hvað er hinum megin?</figcaption><button class="ph t34"><img src="photos/kikt.jpg" loading="lazy" alt="Vakur kíkir yfir gamlan steinvegg"></button></figure>
-  <figure style="--t:12svh;--r:2deg"><figcaption>Uppi á Etnu</figcaption><button class="ph t34"><img src="photos/eldfjall.jpg" loading="lazy" alt="Vakur á göngu í svörtum eldfjallajarðvegi"></button></figure>
+  <figure style="--r:-2deg"><figcaption>Fyrst Zürich</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/zurich.avif"><img src="photos/zurich.jpg" loading="lazy" alt="Vakur með bakpoka við sporvagn í Zürich"></picture></button></figure>
+  <figure style="--t:13svh;--r:1.5deg"><figcaption>Heimili súkkulaðsins</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sukkuladihus.avif"><img src="photos/sukkuladihus.jpg" loading="lazy" alt="Vakur með útbreiddan faðm fyrir framan súkkulaðisafn Lindt"></picture></button></figure>
+  <figure style="--t:7svh;--r:-1deg"><figcaption>Smakkað af brunninum</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sukkuladi.avif"><img src="photos/sukkuladi.jpg" loading="lazy" alt="Vakur smakkar súkkulaði við stóran súkkulaðibrunn"></picture></button></figure>
+  <figure style="--t:14svh;--r:1.5deg"><figcaption>Snitsel handa öllum</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/snitsel.avif"><img src="photos/snitsel.jpg" loading="lazy" alt="Vakur með snitsel og franskar á veitingastað í Zürich"></picture></button></figure>
+  <figure class="breid" style="--t:16svh;--r:1deg"><figcaption>Palermo í ljósaskiptunum</figcaption><button class="ph t32"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/palermo2.avif"><img src="photos/palermo2.jpg" loading="lazy" alt="Vakur við höfnina í Palermo undir bleikum himni"></picture></button></figure>
+  <figure style="--t:8svh;--r:-1.5deg"><figcaption>Pítsa, auðvitað</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/pitsa.avif"><img src="photos/pitsa.jpg" loading="lazy" alt="Vakur borðar pítsu við rauðan vegg"></picture></button></figure>
+  <figure style="--t:13svh;--r:2deg"><figcaption>Og svo önnur pítsa</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/pitsa2.avif"><img src="photos/pitsa2.jpg" loading="lazy" alt="Vakur sker pítsu á veitingastað úti á götu að kvöldi"></picture></button></figure>
+  <figure style="--t:12svh;--r:1.5deg"><figcaption>Bleikasti himinn ársins</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/palermo.avif"><img src="photos/palermo.jpg" loading="lazy" alt="Vakur brosir undir bleikum kvöldhimni"></picture></button></figure>
+  <figure style="--t:7svh;--r:-1deg"><figcaption>Svo áfram á blæjubíl</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/blaeja.avif"><img src="photos/blaeja.jpg" loading="lazy" alt="Vakur og Hugi brosandi í blæjubíl undir heiðbláum himni"></picture></button></figure>
+  <figure style="--t:13svh;--r:2deg"><figcaption>Beint út í öldurnar</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/oldur.avif"><img src="photos/oldur.jpg" loading="lazy" alt="Skælbrosandi í öldunum á ströndinni"></picture></button></figure>
+  <figure style="--t:8svh;--r:-1.5deg"><figcaption>Skipstjórinn</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sigling.avif"><img src="photos/sigling.jpg" loading="lazy" alt="Vakur við stýrið á seglbáti með kastala í baksýn"></picture></button></figure>
+  <figure style="--t:13svh;--r:1.5deg"><figcaption>Morgunkaffi</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/morgunkaffi.avif"><img src="photos/morgunkaffi.jpg" loading="lazy" alt="Hugi drekkur kaffi við lítið borð í þröngri götu"></picture></button></figure>
+  <figure style="--t:7svh;--r:-1deg"><figcaption>Hvað er hinum megin?</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/kikt.avif"><img src="photos/kikt.jpg" loading="lazy" alt="Vakur kíkir yfir gamlan steinvegg"></picture></button></figure>
+  <figure style="--t:12svh;--r:2deg"><figcaption>Uppi á Etnu</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/eldfjall.avif"><img src="photos/eldfjall.jpg" loading="lazy" alt="Vakur á göngu í svörtum eldfjallajarðvegi"></picture></button></figure>
   <div class="txt"><h2>Svo frábær<br>ferð</h2><p>Og svo aftur heim til Stokkhólms.</p></div>
  </div>
  <svg class="land near" viewBox="0 0 8640 500" aria-hidden="true"><use href="#n"/><use href="#n" x="1440"/><use href="#n" x="2880"/><use href="#n" x="4320"/><use href="#n" x="5760"/><use href="#n" x="7200"/></svg>
@@ -534,7 +540,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage deep hreint" id="november" data-name="Nóvember" data-bg="#34406e" data-ink="#ffffff" data-snow="0.4" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:18vw;--fm:20.5vw;--sky:22%">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/svell.jpg" alt="Eyja og Vakur drekka kakó á skautasvellinu undir ljósaseríum">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/svell.avif"><img loading="lazy" src="photos/svell.jpg" alt="Eyja og Vakur drekka kakó á skautasvellinu undir ljósaseríum"></picture>
   <div class="sky"><h2>Nóvember</h2></div>
  </div></div>
 </section>
@@ -546,7 +552,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 
 <section class="stage" data-name="Desember" data-flow data-bg="#c11f2b" data-ink="#ffffff" data-snow="1" data-rest=".5"><div class="wrap col">
  <h2 style="grid-column:1/-1;font-size:min(17vw,240px);margin-left:-.05em">Desember</h2>
- <button class="ph t32" style="grid-column:1/-1;margin-top:2vw;--s:30px"><img loading="lazy" src="photos/gamlastan.jpg" alt="Fjölskyldan í þröngri götu með jólaskrauti í Stokkhólmi"></button>
+ <button class="ph t32" style="grid-column:1/-1;margin-top:2vw;--s:30px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/gamlastan.avif"><img loading="lazy" src="photos/gamlastan.jpg" alt="Fjölskyldan í þröngri götu með jólaskrauti í Stokkhólmi"></picture></button>
  <div class="stack" style="grid-column:1/10;margin-top:4vw"><div class="big">Kakó í bænum og jólagleði í sparifötunum</div><p>Og nú eru jólin að koma.</p></div>
 </div></section>
 
@@ -563,6 +569,10 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 <dialog id="syna" aria-label="Myndir"><button id="loka" aria-label="Loka">✕</button><button id="fyrri" aria-label="Fyrri mynd">←</button><button id="naesta" aria-label="Næsta mynd">→</button><div id="rail"></div><div id="filma"></div></dialog>
 
 <script>{
+const PHONE='(max-width:700px),(max-height:500px)';
+// phones get a smaller copy of each photo from photos/m; if one is missing, the full photo is used
+const pic=(n,img)=>`<picture><source media="${PHONE}" type="image/avif" srcset="photos/m/${n}.avif">${img}</picture>`;
+addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.parentElement.querySelector('source')?.remove()},true);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // English: every Icelandic text on the page and its translation, "icelandic|english". A text that is missing here stays Icelandic
@@ -597,6 +607,7 @@ Húrra,|Hooray,
 Kaka í rúmið að morgni 25. janúar.|Cake in bed on the morning of 25 January.
 Kveikja á hljóði|Turn sound on
 Slökkva á hljóði|Turn sound off
+Spila myndbönd|Play videos
 Säfsen|Säfsen
 í vetrarfríinu|winter break
 Vakur á bretti, Eyja á skíðum. Við fórum líka oft á skíði í brekkunni í hverfinu.|Vakur on a snowboard, Eyja on skis. We often skied on our neighbourhood slope too.
@@ -868,7 +879,8 @@ const ord=$('#ord'),split=s=>s.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 let words=[...ord.children];const names=$('.names');
 names.innerHTML=[['Hugi',"1em 'Mr Dafoe'",-5,0],['Julia',"1.12em Sacramento",-3,.06],['Vakur',"1.12em 'Reenie Beanie'",2,-.04],['Eyja',"1em 'Gochi Hand'",-4,.05],['Högna',"600 1em Caveat",3,-.02]].map(([n,f,r,y],i)=>`<span style="--i:${i};--f:${f},cursive;--r:${r}deg;--y:${y}em">${n}</span>`).join('');
 
-// every photo of the year, in the order it was taken: file;when;what. A photo without a caption has a description for screen readers in fourth place
+// every photo of the year, in the order it was taken: file;when;what. A photo without a caption has a description for screen readers in fourth place.
+// Each one is in photos (1350px wide), photos/s (thumbnail) and photos/m (900px wide AVIF for phones)
 const ALL=`bekkur;6. janúar;Fylgjast með börnunum skauta
 skautar;6. janúar;Á skautum undir ljósunum
 samloka;17. janúar;Hugi og Eyja fá sér smá ítalskt snarl
@@ -997,7 +1009,7 @@ const ratio=n=>/^(faeding2?|foreldrar|kinn|systur[23]|vollur|ganga|palermo2|gaml
 // strips: the screen stops and ordinary scrolling moves the photos sideways; dragging and sideways swipes work too.
 // With reduced motion they stay simple strips with arrows
 for(const r of $$('.rima')){
- r.innerHTML=r.dataset.myndir.split(' ').map(n=>`<figure style="--a:${ratio(n)}"><button class="ph"><img loading="lazy" draggable="false" src="photos/${n}.jpg" alt="${info[n][2]||info[n][3]}"></button><figcaption><b>${info[n][1]}</b>${info[n][2]}</figcaption></figure>`).join('');
+ r.innerHTML=r.dataset.myndir.split(' ').map(n=>`<figure style="--a:${ratio(n)}"><button class="ph">${pic(n,`<img loading="lazy" draggable="false" src="photos/${n}.jpg" alt="${info[n][2]||info[n][3]}">`)}</button><figcaption><b>${info[n][1]}</b>${info[n][2]}</figcaption></figure>`).join('');
  if(!still){const box=r.closest('.kafli'),pin=document.createElement('div');pin.className='pin';r.prepend(box.querySelector('.inng'));box.append(pin);pin.append(r);box.classList.add('lengja');delete box.dataset.flow;
   const fit=()=>{r.far=Math.max(0,r.offsetWidth-innerWidth);r.hold=pin.offsetHeight*.1;box.style.height=`calc(100svh + ${r.far/1.35+r.hold*2}px)`};fit();new ResizeObserver(fit).observe(r);addEventListener('resize',fit);
   let px=null,far=0,v=0;const move=d=>{const a=box.getBoundingClientRect().top+scrollY;scrollTo({top:clamp(scrollY+d,Math.min(a,scrollY),Math.max(a+r.far/1.35+r.hold*2,scrollY)),behavior:'instant'})};const pull=x=>{const d=(x-px)/1.35;px=x;far+=Math.abs(d);v=clamp(v*.6+d*.4,-40,40);if(far>6)pin.classList.add('dreg');move(-d)};
@@ -1092,12 +1104,16 @@ const lights=on=>{home.classList.toggle('on',on);home.dataset.bg=on?'#f4dcb4':'#
 redo.push(()=>rofi.lastChild.textContent=t(home.classList.contains('on')?'Slökkva':'Kveikja'));
 rofi.onclick=()=>{touched=true;lights(!home.classList.contains('on'))};
 
-// the video plays silently while it is on screen; sound is the visitor's choice
+// the video plays silently while it is on screen; sound is the visitor's choice.
+// On phones nothing is fetched until the first tap on a play button, which starts the films for the whole card
+let films=still||!matchMedia(PHONE).matches;const waiting=[];
 for(const f of $$('.film')){const v=f.querySelector('video'),b=f.parentElement.querySelector('.hljod'),cut=f.dataset.film+('breitt'in f.dataset&&matchMedia('(min-aspect-ratio:1/1)').matches?'-breitt':''),say=()=>{b.ariaPressed=!v.muted;b.textContent=t(v.muted?'Kveikja á hljóði':'Slökkva á hljóði')};if(b)redo.push(say);
  v.poster=`photos/${cut}-mynd.jpg`;v.src=`photos/${cut}.mp4`;
  if(b)b.onclick=()=>{v.muted=!v.muted;if(v.paused||still)v.play().catch(()=>{});say()};
- new IntersectionObserver(([e])=>{if(e.isIntersecting)v.preload='auto'},{rootMargin:'100% 0px'}).observe(v);
- new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!still)v.play().catch(()=>{})},{threshold:.25}).observe(v)}
+ let near=false,seen=false;const run=()=>{if(!films)return;if(near)v.preload='auto';if(!seen)v.pause();else if(!still)v.play().catch(()=>{})};
+ new IntersectionObserver(([e])=>{near=e.isIntersecting;run()},{rootMargin:'100% 0px'}).observe(v);
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()},{threshold:.25}).observe(v);
+ if(!films){const box=f.closest('.pin,.hlaup'),s=document.createElement('button');s.className='spila';s.innerHTML='<span>Spila myndbönd</span>';box.classList.add('kyrr');box.append(s);waiting.push(()=>{s.remove();box.classList.remove('kyrr');run()});s.onclick=()=>{films=true;waiting.splice(0).forEach(go=>go())}}}
 
 // pictures arrive softly, one after another
 if(!still){const seen=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){const b=e.target,i=b.querySelector('img');seen.unobserve(b);b.style.setProperty('--bid',n++*90+'ms');const show=()=>b.classList.remove('bid');i.decode().then(show,show)}},{rootMargin:'0px 0px -6% 0px'});
@@ -1114,22 +1130,22 @@ const dlg=$('#syna'),rail=$('#rail');
 const film=$('#filma');let at=-1;
 const mark=()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth),first=at<0;if(i===at||!film.children[i])return;film.children[at]?.classList.remove('on');at=i;const b=film.children[i];b.classList.add('on');film.scrollTo({left:b.offsetLeft+b.offsetWidth/2-film.clientWidth/2,behavior:still||first?'auto':'smooth'})};
 rail.onscroll=mark;
-const open=src=>{if(!rail.children.length){rail.innerHTML=shots.map(([s,a,d,,alt])=>`<figure><img loading="lazy" src="${s}" alt="${alt}"><figcaption><b>${d}</b>${a}</figcaption></figure>`).join('');shots.forEach(([,,,n,a],i)=>{const b=document.createElement('button');b.ariaLabel=a;b.style.aspectRatio=ratio(n);b.innerHTML=`<img loading="lazy" src="photos/s/${n}.jpg" alt="">`;b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth});film.append(b)});if(en)requestAnimationFrame(swap)}dlg.showModal();document.documentElement.style.overflow='hidden';at=-1;rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth;mark()};
+const open=src=>{if(!rail.children.length){rail.innerHTML=shots.map(([s,a,d,n,alt])=>`<figure>${pic(n,`<img loading="lazy" src="${s}" alt="${alt}">`)}<figcaption><b>${d}</b>${a}</figcaption></figure>`).join('');shots.forEach(([,,,n,a],i)=>{const b=document.createElement('button');b.ariaLabel=a;b.style.aspectRatio=ratio(n);b.innerHTML=`<img loading="lazy" src="photos/s/${n}.jpg" alt="">`;b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth});film.append(b)});if(en)requestAnimationFrame(swap)}dlg.showModal();document.documentElement.style.overflow='hidden';at=-1;rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth;mark()};
 const step=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:still?'auto':'smooth'});
 $('#loka').onclick=()=>dlg.close();$('#fyrri').onclick=()=>step(-1);$('#naesta').onclick=()=>step(1);dlg.onclose=()=>document.documentElement.style.overflow='';
 dlg.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};
 for(const b of $$('.ph,.see'))b.onclick=()=>{const i=b.querySelector('img');morph(i,()=>open(i.getAttribute('src')))};
-const morph=(img,go)=>{if(!document.startViewTransition||still)return go();img.style.viewTransitionName='mynd';document.startViewTransition(()=>{img.style.viewTransitionName='';go();const f=rail.children[Math.round(rail.scrollLeft/rail.clientWidth)]?.firstElementChild;if(f){f.style.viewTransitionName='mynd';setTimeout(()=>f.style.viewTransitionName='',700)}})};
+const morph=(img,go)=>{if(!document.startViewTransition||still)return go();img.style.viewTransitionName='mynd';document.startViewTransition(()=>{img.style.viewTransitionName='';go();const f=rail.children[Math.round(rail.scrollLeft/rail.clientWidth)]?.querySelector('img');if(f){f.style.viewTransitionName='mynd';setTimeout(()=>f.style.viewTransitionName='',700)}})};
 
 // the pile: drag, throw, shake
 const pile=$('#pile');
-const P='krakkar skautar sonar pylsur langstokk kirsuber solgleraugu sup marathon systkin systkini-hogna fadmur is skak grasker2 kanina haust laufvagn blaeja bolti2 svell gamlastan'.split(' ').map(n=>[`photos/${n}.jpg`,info[n][2]]).map(([s,a],i,all)=>{const el=document.createElement('button');el.ariaLabel='Opna mynd: '+a;el.innerHTML=`<img loading="lazy" src="${s}" alt="" draggable="false">`;pile.append(el);
+const P='krakkar skautar sonar pylsur langstokk kirsuber solgleraugu sup marathon systkin systkini-hogna fadmur is skak grasker2 kanina haust laufvagn blaeja bolti2 svell gamlastan'.split(' ').map(n=>[`photos/${n}.jpg`,info[n][2],n]).map(([s,a,n],i)=>{const el=document.createElement('button');el.ariaLabel='Opna mynd: '+a;el.innerHTML=pic(n,`<img loading="lazy" src="${s}" alt="" draggable="false">`);pile.append(el);
  const o={el,x:0,y:0,r:(i*47%30)-15,vx:0,vy:0,vr:0,hx:((i*.618)%1-.5)*1.7,hy:((i*.381+.2)%1-.5)*.62,z:i};
  let sx,sy,moved;
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=0;o.hold=true;el.style.zIndex=++top};
  el.onpointermove=e=>{if(!o.hold)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=e.clientX;sy=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);o.x+=dx;o.y+=dy;o.vx=dx;o.vy=dy;o.vr=dx*.12;o.free=true};
  el.onpointerup=el.onpointercancel=()=>o.hold=false;
- el.onclick=()=>{if(!(moved>8))morph(el.firstChild,()=>open(s))};return o});
+ el.onclick=()=>{if(!(moved>8))morph(el.querySelector('img'),()=>open(s))};return o});
 let top=50,spread=0;
 const place=()=>{const w=Math.min(pile.clientWidth,1300)/2-70,h=pile.clientHeight/2;for(const o of P)if(!o.free){o.x=o.hx*w;o.y=o.hy*h}};
 new ResizeObserver(place).observe(pile);

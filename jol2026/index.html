@@ -9,6 +9,7 @@
 <meta property="og:url" content="https://hugihlynsson.com/jol2026/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
+<script src="https://cdn.usefathom.com/script.js" site="YCNJOSJK" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Mr+Dafoe&family=Sacramento&family=Reenie+Beanie&family=Gochi+Hand&family=Caveat:wght@600&display=swap">
@@ -869,6 +870,8 @@ Loka|Close
 Myndband af krökkunum á skíðum niður skógarbrekku í Säfsen|A video of the kids skiing down a forest slope in Säfsen
 Myndir|Photos
 Sopi af svaladrykk á bryggjunni, sprettur og svo stökk út í vatnið|A sip of a cool drink on the jetty, a sprint and then a jump into the lake`.split('\n').map(l=>l.split('|')));
+// Fathom counts each of these once a visit; the script may still be loading, or blocked
+const counted=new Set(),count=n=>{if(counted.has(n))return;counted.add(n);const go=()=>window.fathom?.trackEvent?.('Jólakort: '+n);document.readyState==='complete'?go():addEventListener('load',go)};
 let en=false;const MON='janúar febrúar mars apríl maí júní júlí ágúst september október nóvember desember'.split(' ');
 const inEnglish=s=>{const k=s.replace(/\s+/g,' ').trim(),d=k.match(/^(\d+)\. (\S+)$/),m=d?MON.indexOf(d[2]):-1;if(m>=0)return d[1]+' '+EN.get(MON[m][0].toUpperCase()+MON[m].slice(1));if(k.startsWith('Opna mynd: '))return'Open photo: '+(EN.get(k.slice(11))??k.slice(11));return EN.get(k)??s},t=s=>en?inEnglish(s):s,t_=t,redo=[];
 
@@ -1051,7 +1054,7 @@ const frame=t=>{
   const near=y+vh*2>s.top&&y-vh<s.top+s.h;if(near!==s.near){s.near=near;s.el.classList.toggle('naer',near);if(near&&(s.rima||s.el.id==='italia'))for(const i of s.el.querySelectorAll('img'))i.loading='eager'}
   if(s.p<0||Math.abs(s.to-s.p)*s.h>.05||Math.abs(s.to-s.q)*s.h>.05){if(s.p<0||!near)s.p=s.q=s.to;else{s.q+=(s.to-s.q)*k;s.p+=(s.q-s.p)*k}if(s.rima){const r=s.rima;r.style.transform=`translate3d(${-clamp((s.p*(r.far/1.35+r.hold*2)-r.hold)*1.35,0,r.far).toFixed(2)}px,0,0)`}else s.el.style.setProperty('--p',s.p.toFixed(6));if(s.el.id==='kvedja')light(s.p);if(s.el.id==='italia')scrollSun(s.p);if(s.el.id==='heima'&&!touched&&s.p>.46){touched=true;lights(true)}}
  }
- if(now!==cur){cur=now;const d=now.el.dataset;document.body.style.backgroundColor=d.bg;document.body.style.color=d.ink||'#4d0b14';snowTo=+d.snow;leafTo=+(d.leaves||0)}
+ if(now!==cur){cur=now;for(const[id,n]of[['blom','komið í apríl'],['agust','komið í ágúst'],['lok','komið á enda']])if(stages.indexOf(now)>=stages.findIndex(s=>s.el.id===id))count(n);const d=now.el.dataset;document.body.style.backgroundColor=d.bg;document.body.style.color=d.ink||'#4d0b14';snowTo=+d.snow;leafTo=+(d.leaves||0)}
  dock.classList.toggle('off',!ch);
  $('#mal').classList.toggle('off',now!==stages[0]&&now!==stages[1]&&now!==stages.at(-1));
  if(ch&&label.textContent!==t_(ch.el.dataset.name)){label.textContent=t_(ch.el.dataset.name);for(const c of chapters){c.b.classList.toggle('on',c.top<=ch.top);c.b.ariaCurrent=c===ch}}
@@ -1113,7 +1116,7 @@ for(const f of $$('.film')){const v=f.querySelector('video'),b=f.parentElement.q
  let near=false,seen=false;const run=()=>{if(!films)return;if(near)v.preload='auto';if(!seen)v.pause();else if(!still)v.play().catch(()=>{})};
  new IntersectionObserver(([e])=>{near=e.isIntersecting;run()},{rootMargin:'100% 0px'}).observe(v);
  new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()},{threshold:.25}).observe(v);
- if(!films){const box=f.closest('.pin,.hlaup'),s=document.createElement('button');s.className='spila';s.innerHTML='<span>Spila myndbönd</span>';box.classList.add('kyrr');box.append(s);waiting.push(()=>{s.remove();box.classList.remove('kyrr');run()});s.onclick=()=>{films=true;waiting.splice(0).forEach(go=>go())}}}
+ if(!films){const box=f.closest('.pin,.hlaup'),s=document.createElement('button');s.className='spila';s.innerHTML='<span>Spila myndbönd</span>';box.classList.add('kyrr');box.append(s);waiting.push(()=>{s.remove();box.classList.remove('kyrr');run()});s.onclick=()=>{count('myndbönd spiluð');films=true;waiting.splice(0).forEach(go=>go())}}}
 
 // pictures arrive softly, one after another
 if(!still){const seen=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){const b=e.target,i=b.querySelector('img');seen.unobserve(b);b.style.setProperty('--bid',n++*90+'ms');const show=()=>b.classList.remove('bid');i.decode().then(show,show)}},{rootMargin:'0px 0px -6% 0px'});
@@ -1130,7 +1133,7 @@ const dlg=$('#syna'),rail=$('#rail');
 const film=$('#filma');let at=-1;
 const mark=()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth),first=at<0;if(i===at||!film.children[i])return;film.children[at]?.classList.remove('on');at=i;const b=film.children[i];b.classList.add('on');film.scrollTo({left:b.offsetLeft+b.offsetWidth/2-film.clientWidth/2,behavior:still||first?'auto':'smooth'})};
 rail.onscroll=mark;
-const open=src=>{if(!rail.children.length){rail.innerHTML=shots.map(([s,a,d,n,alt])=>`<figure>${pic(n,`<img loading="lazy" src="${s}" alt="${alt}">`)}<figcaption><b>${d}</b>${a}</figcaption></figure>`).join('');shots.forEach(([,,,n,a],i)=>{const b=document.createElement('button');b.ariaLabel=a;b.style.aspectRatio=ratio(n);b.innerHTML=`<img loading="lazy" src="photos/s/${n}.jpg" alt="">`;b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth});film.append(b)});if(en)requestAnimationFrame(swap)}dlg.showModal();document.documentElement.style.overflow='hidden';at=-1;rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth;mark()};
+const open=src=>{count('mynd opnuð');if(!rail.children.length){rail.innerHTML=shots.map(([s,a,d,n,alt])=>`<figure>${pic(n,`<img loading="lazy" src="${s}" alt="${alt}">`)}<figcaption><b>${d}</b>${a}</figcaption></figure>`).join('');shots.forEach(([,,,n,a],i)=>{const b=document.createElement('button');b.ariaLabel=a;b.style.aspectRatio=ratio(n);b.innerHTML=`<img loading="lazy" src="photos/s/${n}.jpg" alt="">`;b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth});film.append(b)});if(en)requestAnimationFrame(swap)}dlg.showModal();document.documentElement.style.overflow='hidden';at=-1;rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth;mark()};
 const step=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:still?'auto':'smooth'});
 $('#loka').onclick=()=>dlg.close();$('#fyrri').onclick=()=>step(-1);$('#naesta').onclick=()=>step(1);dlg.onclose=()=>document.documentElement.style.overflow='';
 dlg.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};
@@ -1158,7 +1161,7 @@ $('#hrista').onclick=()=>{if(!still)burst=2.6;spread=1;for(const o of P){o.free=
 const was=new Map(),mal=$('#mal'),title=document.title,h1=$('#jol h1');let ordIs,h1Is;
 const swap=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(!n.data.trim()||was.has(n)||n.parentElement.closest('script,style,#mal,#ord,#jol h1,.names'))continue;const e=inEnglish(n.data);if(e!==n.data){was.set(n,[n.data,e]);n.data=e}}
  for(const el of $$('[alt],[aria-label],[title]'))for(const a of ['alt','aria-label','title']){const v=el.getAttribute(a);if(!v||was.get(el)?.[a])continue;const e=inEnglish(v);if(e!==v){was.set(el,{...was.get(el),[a]:v});el.setAttribute(a,e)}}};
-const speak=on=>{if(on===en)return;en=on;document.documentElement.lang=on?'en':'is';document.title=t(title);
+const speak=on=>{if(on===en)return;en=on;if(on)count('á ensku');document.documentElement.lang=on?'en':'is';document.title=t(title);
  if(on){ordIs=ord.innerHTML;h1Is=h1.innerHTML;ord.innerHTML=split(t(ord.textContent));h1.innerHTML=letters('Merry',0)+' <br>'+letters('Christmas',6);swap()}
  else{for(const[n,v]of was)if(n.nodeType===3){if(n.data===v[1])n.data=v[0]}else for(const a in v)n.setAttribute(a,v[a]);was.clear();ord.innerHTML=ordIs;h1.innerHTML=h1Is}
  words=[...ord.children];light(stages[1].p);for(const f of redo)f();mal.textContent=on?'Á íslensku':'In English';mal.lang=on?'is':'en'};

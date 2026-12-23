@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="is"><head><meta charset="utf-8">
 <title>Jólakveðja 2026</title>
-<meta name="description" content="Jólakveðja frá Huga, Juliu, Vakri, Eyju og Högnu">
+<meta name="description" content="Jólakveðja frá Huga, Júlíu, Vakri, Eyju og Högnu">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Gleðileg jól 2026">
-<meta property="og:description" content="Jólakveðja frá Huga, Juliu, Vakri, Eyju og Högnu">
+<meta property="og:description" content="Jólakveðja frá Huga, Júlíu, Vakri, Eyju og Högnu">
 <meta property="og:image" content="https://hugihlynsson.com/jol2026/share.jpg">
 <meta property="og:url" content="https://hugihlynsson.com/jol2026/">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,24 +15,30 @@
 <style>
 :root{color-scheme:light;--red:#c11f2b;--wine:#4d0b14;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--wine);font:500 18px/1.5 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip;transition:background-color .9s,color .9s;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--wine);font:500 18px/1.5 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip;transition:background-color 1.2s ease-in-out,color 1.2s ease-in-out;-webkit-font-smoothing:antialiased}
 h1,h2,p{margin:0}
 h1,h2,.big{font-weight:700;letter-spacing:-.055em;line-height:.88}
 p{text-wrap:pretty}
 img{display:block;width:100%;height:100%;object-fit:cover}
+picture{display:contents}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .stage{--p:0;position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .ph{display:block;width:100%;overflow:hidden;border-radius:clamp(14px,1.6vw,26px);position:relative;cursor:zoom-in}
-.ph img{transition:transform 1.1s var(--ease)}
-@media(hover:hover){.ph:hover img{transform:scale(1.045)}}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.ph img{transition:transform 1.4s var(--ease) var(--bid,0s),opacity .9s ease-out var(--bid,0s)}
+.ph.bid img{opacity:0;transform:scale(1.09)}
+.naer .world,.naer .part .ph,.part.naer .ph,.part.naer h2 span,.naer .col>*,.naer .duo>*,#sf.naer h2,.naer .sky>*{will-change:transform}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
+@media(hover:hover){.ph:not(.bid):hover img{transform:scale(1.035);transition-delay:0s}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+/* the same snow again inside scenes that cover the page, behind the people cut out of the photo */
+.fjuk{position:absolute;left:50%;top:0;width:100vw;height:100vh;height:100svh;pointer-events:none;transform:translate3d(-50%,calc(var(--p)*var(--pan,0px)*-1),0)}
 
 /* opening and Iceland: a title between two layers of one photo */
 .deep{height:230vh}
 .world{position:absolute;left:50%;top:0;width:max(100vw,86.5svh);aspect-ratio:3/4;transform:translate3d(-50%,calc(var(--p)*var(--pan)),0)}
-.world>img{position:absolute;inset:0 0 auto;height:auto}
+.world img{position:absolute;inset:0 0 auto;height:auto}
 .world>.fg{will-change:transform}
 .sky{position:absolute;inset:0 0 auto;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
 .sky h1,.sky h2{width:100vw;text-align:center;transform:translate3d(0,calc(var(--p)*75%),0)}
@@ -50,7 +56,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .note{position:absolute;left:5vw;bottom:92px;max-width:19em;color:#fff;font-size:clamp(18px,1.6vw,23px);line-height:1.35;opacity:calc((var(--p) - .55)*5);text-shadow:0 1px 18px #0009}
 
 /* greeting */
-#kvedja{height:240vh}
+#kvedja{height:240vh;background:#fff;color:var(--wine)}
 #kvedja .pin{display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4vh,46px);padding:0 max(6vw,20px) 60px}
 #ord{font-size:min(5.2vw,8.2vh);font-weight:600;line-height:1.1;letter-spacing:-.035em;max-width:21em}
 #ord span{transition:opacity .5s}
@@ -67,6 +73,56 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .part h2 span:first-child{left:4vw;top:9svh;transform:translateX(calc((1 - var(--e))*18vw))}
 .part h2 span:last-child{right:4vw;bottom:14svh;transform:translateX(calc((1 - var(--e))*-18vw))}
 .part p{position:absolute;left:4vw;bottom:15svh;width:15em;font-size:clamp(17px,1.5vw,22px);line-height:1.35;opacity:calc((var(--p) - .45)*6)}
+
+/* Säfsen: a video that opens up to fill the screen behind the title, then the photo. --p runs over both */
+#vetur{height:auto}#vetur .halda{height:260vh}
+#vetur .pin{--e:clamp(0,calc(var(--p)*3.4),1)}#vetur h2 span{--e:clamp(0,calc(var(--p)*3.4),1)}
+.film{position:absolute;inset:0;clip-path:inset(calc((1 - var(--e))*14%) calc((1 - var(--e))*30%) round calc((1 - var(--e))*26px))}
+.film video{display:block;width:100%;height:100%;object-fit:cover;background:#8e1420}
+.film:after{content:"";position:absolute;inset:0;background:linear-gradient(#22070b73,#22070b1f 42%,#22070b99)}
+#vetur h2{text-shadow:0 2px 40px #22070b80}
+#vetur .pin p{opacity:calc((var(--p) - .2)*9);bottom:calc(16svh + 15vw);text-shadow:0 1px 16px #22070bcc}
+.hljod{position:absolute;right:4vw;bottom:max(14px,env(safe-area-inset-bottom,0px));min-height:44px;padding:0 18px;border-radius:99px;background:#22070bd9;color:#fff;font-weight:700;font-size:16px}
+#vetur .eftir{position:relative;left:auto;top:auto;transform:none;margin:14svh auto 18svh}
+@media(max-width:700px){#vetur h2{font-size:17.5vw}#vetur .pin p{bottom:88px}.film{clip-path:inset(calc((1 - var(--e))*18%) calc((1 - var(--e))*12%) round calc((1 - var(--e))*18px))}.hljod{bottom:auto;top:14px}}
+
+/* Eyja's birthday: a dark film that melts into a black page */
+#eyja7 .pin{--e:clamp(0,calc(var(--p)*1.7),1);background:#070506}#eyja7 h2{text-shadow:0 2px 40px #000a}
+#eyja7 video{filter:brightness(1.35);background:#070506}#eyja7 .film:after{background:linear-gradient(#07050659,#07050600 35% 55%,#07050680)}
+#eyja7 .pin p{text-shadow:0 1px 16px #000}
+@media(min-aspect-ratio:3/4){#eyja7 .film{inset:0 auto 0 50%;width:62svh;clip-path:none;transform:translate3d(-50%,0,0) scale(calc(.6 + .4*var(--e)));-webkit-mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}#eyja7 .pin p{bottom:calc(16svh + 15vw)}}
+@media(max-width:700px){#eyja7 h2{font-size:17vw}}
+
+/* April opens under the cherry trees */
+#blom{height:220vh}#blom .pin{--e:clamp(0,calc(var(--p)*2.9),1)}
+#blom .film:after{background:linear-gradient(#5a102026,#5a10201a)}
+#blom h2{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:6svh;color:#fff;font-size:34vw;text-shadow:0 2px 60px #5a102080;pointer-events:none;transform:scale(calc(.82 + .18*var(--e)))}
+@media(max-width:700px){#blom h2{font-size:40vw}}
+
+/* phones: the films wait for a tap, and the sound button waits for the films */
+.spila{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:#fff;color:var(--wine);font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 20px #0004}
+.spila:before{content:"";border:solid #0000;border-width:7px 0 7px 12px;border-left-color:var(--red)}
+#blom .spila{top:66%}#sopi .spila{top:61%}.kyrr .hljod{display:none}
+
+/* the marathon film sits among the photos */
+.hlaup{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:clamp(14px,1.6vw,26px)}
+.hlaup .film{clip-path:none}.hlaup .film:after{display:none}.hlaup video{background:#b8401f}
+.hlaup .hljod{right:14px;bottom:14px;top:auto}
+
+/* a photo wider than the column */
+.vidmynd{aspect-ratio:4/3}
+@media(min-width:701px){.col>.vidmynd{aspect-ratio:16/9;width:94vw;margin-left:calc(50% - 47vw)}}
+
+/* August opens on a living lake; a tall screen shows more of the tall film */
+#agust .film{clip-path:none}#agust .film:after{display:none}#agust video{object-position:50% 0;background:#2d6e8e}
+@media(max-aspect-ratio:3/4){#agust{--pan:min(0px,calc(100svh - max(177.7vw,110svh)))!important}#agust .world{width:max(100vw,61.9svh);aspect-ratio:9/16}}
+
+/* a sip and a jump: a tall card on computers, the whole screen on phones */
+#sopi .pin{--e:clamp(0,calc(var(--p)*1.7),1)}#sopi video{background:#1f63b5}#sopi h2{font-size:11.5vw}
+#sopi .film:after{background:linear-gradient(#0a2b5533,#0a2b5500 30% 60%,#0a2b5566)}
+@media(max-width:1000px){.pin>.hljod{bottom:auto;top:14px}}#sopi .pin p{font-weight:700;text-shadow:0 1px 3px #0a2b55cc,0 0 18px #0a2b55}
+@media(min-aspect-ratio:11/10){#sopi .film{inset:3svh auto auto 50%;height:94svh;width:52.9svh;overflow:hidden;border-radius:26px;clip-path:none;transform:translate3d(-50%,0,0) scale(calc(.6 + .4*var(--e)))}#sopi .pin p{bottom:calc(17svh + 11.5vw)}}
+@media(max-width:700px){#sopi h2{font-size:15vw}}
 
 /* San Francisco */
 #sf{padding:16vh 0 20vh;overflow:clip}
@@ -99,17 +155,18 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .stack{display:grid;gap:18px}.stack p{font-size:clamp(18px,1.5vw,21px);max-width:25em}
 
 /* Italy: a drive, scrolled sideways */
-#italia{height:560vh;color:#fff;--w:3000px;--go:calc(clamp(0,(var(--p) - .05)/.9,1)*var(--w)*-1)}
+#italia{height:1120vh;color:#fff;--w:3000px;--go:calc(clamp(0,(var(--p) - .05)/.9,1)*var(--w)*-1)}
 #italia .pin{overflow:clip;background:linear-gradient(var(--a),var(--b) 78%)}
 #stjornur{position:absolute;inset:0;width:100%;height:100%}
 #sol{position:absolute;width:clamp(76px,11vw,150px);aspect-ratio:1;border-radius:50%;margin:calc(clamp(76px,11vw,150px)/-2);background:var(--sun);box-shadow:0 0 90px 30px color-mix(in srgb,var(--sun) 55%,transparent)}
 .land{position:absolute;left:0;bottom:90px;pointer-events:none;will-change:transform}
-.far{height:52svh;transform:translate3d(calc(var(--go)*.12),0,0)}.mid{height:44svh;transform:translate3d(calc(var(--go)*.34),0,0)}.near{height:24svh;transform:translate3d(calc(var(--go)*.8),0,0)}
+.far{height:52svh;transform:translate3d(calc(var(--go)*.12),0,0)}.mid{height:44svh;transform:translate3d(calc(var(--go)*.34),0,0)}.near{height:24svh}
 .track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:flex-start;gap:clamp(40px,7vw,120px);width:max-content;padding:0 max(9vw,40px) 0 5vw;transform:translate3d(var(--go),0,0);will-change:transform}
 .track>*{flex:none}
 .track h2{font-size:min(15vw,24svh);white-space:nowrap}
 .track .txt{padding-top:9svh;text-shadow:0 1px 26px #0004}.track .txt p{margin-top:22px;max-width:18em;font-size:clamp(19px,1.7vw,24px);line-height:1.35}
 .track figure{margin:0;padding-top:var(--t,9svh);width:min(41svh,74vw);rotate:var(--r,0deg)}
+.track .breid{width:min(74svh,84vw)}
 .track figcaption{font-weight:700;font-size:clamp(21px,2vw,30px);letter-spacing:-.035em;line-height:1.1;margin-bottom:12px;text-shadow:0 1px 18px #0005}
 .road{position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(90deg,#fff9 55%,#0000 0) 0 34px/120px 4px repeat-x,var(--h4);background-position-x:var(--go)}
 #bill{position:absolute;left:50%;bottom:58px;width:clamp(170px,20vw,270px);translate:-50% 0;filter:drop-shadow(0 6px 6px #0004)}
@@ -125,20 +182,33 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .rofi i{width:78px;height:44px;border-radius:99px;background:#8d94c4;padding:5px;transition:background .5s}.rofi i:before{content:"";display:block;width:34px;height:34px;border-radius:50%;background:#fff;transition:transform .5s var(--ease)}
 .on .rofi i{background:#d7452b}.on .rofi i:before{transform:translateX(34px)}
 
-/* guests: a front door that opens */
-#gestir{height:240vh;color:#fff}
-#gestir .pin{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4vw;padding:0 7vw 40px}
-#gestir h2{font-size:min(10.4vw,20svh)}
-#gestir p{margin:28px 0 30px;max-width:22em;font-size:clamp(18px,1.6vw,23px);line-height:1.38}
-.dyr{position:relative;justify-self:start;width:min(50svh,34vw);aspect-ratio:2/3;perspective:1500px;border:solid #f3e9da;border-width:14px 14px 0;box-shadow:0 14px 0 #f3e9da}
-.dyr .ph{height:100%;border-radius:0}
-.hurd{position:absolute;inset:0;width:100%;height:100%;transform-origin:100% 50%;transition:transform 1.5s cubic-bezier(.5,.05,.2,1);backface-visibility:visible}
-.hurd svg{display:block;width:100%;height:100%}
-.opin .hurd{transform:rotateY(108deg)}
-.bjalla{display:flex;align-items:center;gap:16px;min-height:60px;font-weight:700;font-size:20px;letter-spacing:-.02em}
-.bjalla i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#f3e9da;transition:transform .25s var(--ease)}.bjalla i:before{content:"";width:28px;height:28px;border-radius:50%;background:var(--red);box-shadow:inset 0 -4px 0 #0003}
-.bjalla:active i{transform:scale(.88)}.bjalla.ding i{animation:ding .5s}
-@keyframes ding{25%{rotate:-14deg}50%{rotate:12deg}75%{rotate:-6deg}}
+
+/* a month's own photo, wide open, with its name in the sky */
+.hreint .sky{height:var(--sky);overflow:visible}.hreint .sky h2{transform:none;color:#fff;font-size:var(--fs);text-shadow:0 2px 50px #0005}
+#skogur h2{font-size:23vw}
+
+/* the rest of the month: a strip to pull sideways */
+.kafli{padding:13vh 0 15vh}.kafli.afram{padding-top:0}
+.inng{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 5vw;width:90vw;margin:0 auto clamp(26px,4vh,44px)}
+.inng h2{font-size:clamp(34px,5vw,74px);line-height:.98;max-width:12em;text-wrap:balance}.inng .man{font-size:min(17vw,240px);line-height:.88;margin-left:-.05em}
+.inng p{max-width:21em;font-size:clamp(18px,1.6vw,23px);line-height:1.38}
+.rima{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);padding:0 5vw;scroll-padding:0 5vw;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.rima::-webkit-scrollbar{display:none}
+.rima.dreg{scroll-snap-type:none;cursor:grabbing}.rima.dreg .ph{pointer-events:none}
+.rima figure{flex:none;margin:0;width:min(calc(min(76svh,104vw)*var(--a)),84vw);scroll-snap-align:start}
+.rima .ph{aspect-ratio:var(--a);background:#0002}
+.rima figcaption{padding-top:12px;font-size:17px;line-height:1.3}.rima figcaption b{margin-right:.45em}
+.stjorn{display:flex;align-items:center;gap:10px;width:90vw;margin:22px auto 0;font-weight:700;font-size:18px}
+.stjorn[hidden]{display:none}
+.stjorn button{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--wine);font-size:22px;transition:transform .3s var(--ease),opacity .3s}.stjorn button:active{transform:scale(.9)}.stjorn button:disabled{opacity:.35;cursor:default}
+.stjorn span{margin-left:10px;font-variant-numeric:tabular-nums}
+
+/* the strip holds the screen still while scrolling carries the photos past */
+.lengja{padding:0}.lengja .pin{overflow:clip;display:flex;align-items:center;padding-bottom:64px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lengja .pin.dreg{cursor:grabbing}.lengja .pin.dreg .ph{pointer-events:none}
+.lengja .rima{overflow:visible;flex:none;width:max-content;gap:clamp(14px,2vw,34px)}.lengja.naer .rima{will-change:transform}
+.lengja figure{width:min(calc(70svh*var(--a)),84vw)}
+.lengja .inng{flex:none;display:block;width:max-content;margin:0 clamp(10px,3vw,60px) 0 0}.lengja .inng h2{max-width:7.5em}.lengja .inng .man{font-size:min(15vw,30svh,230px);max-width:none}.lengja .inng p{margin-top:22px;max-width:17em}
 
 /* ending */
 #lok{color:#fff;min-height:100svh;padding:12vh 0 120px;overflow:clip;text-align:center}
@@ -161,12 +231,18 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* viewer */
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1a0407f5;color:#fff;overflow:hidden}
 dialog::backdrop{background:none}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) 84px}
+#filma{display:flex;gap:5px;overflow-x:auto;padding:0 50vw 16px;scrollbar-width:none}
+#filma button{flex:none;height:68px;border-radius:6px;overflow:hidden;opacity:.4;transition:opacity .25s}#filma .on{opacity:1}
+#rail figcaption b{margin-right:.5em}
 #rail{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-#rail figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:64px 16px 26px;gap:14px;text-align:center}
+#rail figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:18px 16px 16px;gap:12px;text-align:center}
 #rail img{object-fit:contain}
 dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--wine);font-size:22px;line-height:1}
 #loka{right:14px;top:10px}#fyrri{left:14px;top:50%}#naesta{right:14px;top:50%}
 @media(max-width:700px){
+ .hreint .sky h2{font-size:var(--fm)}#skogur h2{font-size:26vw}#leyndo h2{font-size:17.5vw}.inng .man{font-size:min(21vw,240px)}.lengja .inng .man{font-size:17vw}.lengja .inng h2{font-size:40px;max-width:min(76vw,7.5em)}.lengja .inng p{max-width:min(74vw,17em)}
+ #dock button{width:calc((100vw - 142px)/12);padding:0 2px}
  #jol{--h:57svh}#jol h1{font-size:27vw;line-height:.84}
  #ord{font-size:min(8.8vw,5svh);line-height:1.12}
  .part h2{font-size:21vw}.part .ph{width:min(58svh,80vw);top:47%}
@@ -177,101 +253,251 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
  .col>*{translate:none}
  .track{padding-left:max(5vw,22px)}.track h2{font-size:23vw}#heima .kaffi{margin-top:90px!important}.land{bottom:100px}.road{height:112px}#bill{bottom:70px}
  #heima .rod{grid-row:auto!important}#haust .sky{height:38.5%}#haust h2{font-size:38vw}#haust .sky h2{transform:translate3d(0,calc(var(--p)*30%),0)}
- #gestir .pin{grid-template-columns:1fr;align-content:center;gap:3svh;padding:0 6vw 76px}#gestir h2{font-size:min(17vw,11svh)}#gestir p{margin:14px 0 12px;font-size:17px}.dyr{justify-self:center;width:min(29svh,56vw);border-width:10px 10px 0;box-shadow:0 10px 0 #f3e9da}
+
  #lok h2{font-size:19vw}#dock b{width:6em}#dock{padding:0 14px}
  #fyrri,#naesta{display:none}
 }
 @media(min-width:701px){#jol h1 br{display:none}}
+/* the language button shows at the beginning and the end */
+#mal{position:fixed;z-index:9;left:14px;top:14px;min-height:44px;padding:0 18px;border-radius:99px;background:#22070bd9;color:#fff;font-weight:700;font-size:16px;transition:opacity .4s,visibility .4s}#mal.off{opacity:0;visibility:hidden}
+:lang(en) #jol h1{font-size:13.8vw}
+@media(max-width:700px){:lang(en) #jol h1{font-size:21vw}:lang(en) #haust h2{font-size:28vw}:lang(en) #sopi h2{font-size:14vw}}
 @media(min-aspect-ratio:1/1){#haust .world{transform:translate3d(-50%,calc(var(--p)*var(--pan) - (1 - var(--p))*17svh),0)}}
-@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.stage{height:auto!important}#snow{display:none}.track{transform:none;width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.stage,#vetur .halda{height:auto!important}#snow,.fjuk{display:none}.track{transform:none;width:100%;overflow-x:auto}}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<section class="stage" id="jol" data-bg="#c11f2b" data-ink="#ffffff" data-snow="1" data-rest="0"><div class="pin">
+<section class="stage" id="jol" data-bg="#ffffff" data-ink="#4d0b14" data-snow="1" data-rest="0"><div class="pin">
  <h1 aria-label="Gleðileg jól"></h1>
+ <canvas class="fjuk" aria-hidden="true"></canvas>
  <img class="kids" src="photos/krakkar-fram.webp" width="2000" height="1339" alt="Vakur, Högna og Eyja brosa í myndavélina">
  <div class="cue">Skrunaðu ↓</div>
 </div></section>
 
 <section class="stage" id="kvedja" data-bg="#ffffff" data-snow="0" data-rest="1"><div class="pin">
- <p id="ord">Elsku vinir og fjölskylda. Í ár urðum við fimm. Við óskum ykkur gleðilegra jóla og farsæls komandi árs, með þökk fyrir allt gamalt og gott. Komið með okkur í gegnum árið.</p>
+ <p id="ord">Elsku vinir og fjölskylda. Við óskum ykkur gleðilegra jóla og farsæls komandi árs, með þökkum fyrir allt gamalt og gott. Komið með okkur í gegnum árið.</p>
  <div class="names"></div>
 </div></section>
 
-<section class="stage deep" id="skogur" data-name="Vetur" data-bg="#ffffff" data-snow="1" data-rest="0" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
+<section class="stage deep hreint" id="januar" data-name="Janúar" data-bg="#4a4a78" data-ink="#ffffff" data-snow="1" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:23vw;--fm:28vw;--sky:23%">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/brekka.jpg" alt="Vakur og Eyja efst í snævi þakinni brekku með skóg í baksýn">
-  <div class="sky"><h2>Vetur</h2></div>
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/skautar.avif"><img loading="lazy" src="photos/skautar.jpg" alt="Vakur og Eyja á skautum í snjókomu undir ljósaseríum"></picture>
+  <div class="sky"><h2>Janúar</h2></div>
+ </div></div>
+</section>
+
+<section class="stage kafli" data-flow data-bg="#4a4a78" data-ink="#ffffff" data-snow="1" data-rest=".5">
+ <div class="inng"><h2>Árið byrjaði á sænskum vetraríþróttum</h2><p>Það snjóaði og snjóaði, og við vorum úti eins mikið og við gátum.</p></div>
+ <div class="rima" data-myndir="bekkur samloka lestarstod"></div>
+</section>
+
+<section class="stage part" id="leyndo" data-bg="#4f6b2c" data-snow="0" data-rest=".8"><div class="pin">
+ <button class="ph" style="--r:-12deg"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sonar.avif"><img loading="lazy" src="photos/sonar.jpg" alt="Sónarmynd á kaffihúsaborði með tveimur snúðum"></picture></button>
+ <h2><span>Lítill</span> <span>leynisnúður</span></h2>
+ <p>Lítill sænskur bulle á leiðinni!</p>
+</div></section>
+
+<section class="stage part" id="eyja7" data-bg="#070506" data-ink="#ffffff" data-snow="0" data-rest=".8"><div class="pin">
+ <div class="film" data-film="eyja7"><video muted loop playsinline preload="none" aria-label="Eyja vaknar við afmælisköku í rúmið og blæs á kertið"></video></div>
+ <h2><span>Húrra,</span> <span>7 ára Eyja!</span></h2>
+ <p>Kaka í rúmið að morgni 25. janúar.</p>
+ <button class="hljod" aria-pressed="false">Kveikja á hljóði</button>
+</div></section>
+
+<section class="stage deep" id="skogur" data-name="Febrúar" data-bg="#ffffff" data-snow="1" data-rest="0" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
+ <div class="pin"><div class="world">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/brekka.avif"><img loading="lazy" src="photos/brekka.jpg" alt="Vakur og Eyja efst í snævi þakinni brekku með skóg í baksýn"></picture>
+  <div class="sky"><h2>Febrúar</h2><canvas class="fjuk" aria-hidden="true"></canvas></div>
   <img class="fg" loading="lazy" src="photos/brekka-fram.webp" alt="">
  </div></div>
 </section>
 
-<section class="stage part" id="vetur" data-bg="#c11f2b" data-snow="1" data-rest=".8"><div class="pin">
- <button class="ph" style="--r:-14deg"><img loading="lazy" src="photos/faeriband.jpg" alt="Eyja skellihlæjandi og Vakur með skíðagleraugu á færibandinu upp brekkuna"></button>
- <h2><span>Fyrst kom</span> <span>snjórinn</span></h2>
- <p>Vakur á bretti, Eyja á skíðum. Færibandið upp var næstum jafn skemmtilegt og ferðin niður.</p>
+<section class="stage part" id="vetur" data-bg="#c11f2b" data-snow="1" data-rest=".6"><div class="halda"><div class="pin">
+ <div class="film" data-film="safsen" data-breitt><video muted loop playsinline preload="none" aria-label="Myndband af krökkunum á skíðum niður skógarbrekku í Säfsen"></video></div>
+ <h2><span>Säfsen</span> <span>í vetrarfríinu</span></h2>
+ <p>Vakur á bretti, Eyja á skíðum. Við fórum líka oft á skíði í brekkunni í hverfinu.</p>
+ <button class="hljod" aria-pressed="false">Kveikja á hljóði</button>
+</div></div>
+<button class="ph eftir"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/faeriband.avif"><img loading="lazy" src="photos/faeriband.jpg" alt="Eyja skellihlæjandi og Vakur með skíðagleraugu á færibandinu upp brekkuna"></picture></button></section>
+
+<section class="stage kafli" data-flow data-bg="#cfe0ec" data-ink="#1c2748" data-snow="1" data-rest=".5">
+ <div class="inng"><h2>Skíði, skautar og stórar fréttir</h2><p>Í febrúar sögðu Vakur og Eyja frá því að þau ættu von á systkini.</p></div>
+ <div class="rima" data-myndir="kvoldbretti polaroid skidasol riddarfjordur pylsur"></div>
+</section>
+
+<section class="stage part" id="vor" data-name="Mars" data-bg="#2f74cf" data-snow="0" data-rest=".8"><div class="pin">
+ <button class="ph" style="--r:14deg"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/bryggja.avif"><img loading="lazy" src="photos/bryggja.jpg" alt="Júlía, Vakur og Eyja á hellulagðri bryggju undir heiðbláum himni"></picture></button>
+ <h2><span>Svo kom</span> <span>vorið</span></h2>
+ <p>Göngutúr við kanalinn í hverfinu. Högna var með í för, bara ekki komin út ennþá.</p>
 </div></section>
 
-<section class="stage part" id="vor" data-name="Vor" data-bg="#2f74cf" data-snow="0" data-rest=".8"><div class="pin">
- <button class="ph" style="--r:14deg"><img loading="lazy" src="photos/bryggja.jpg" alt="Julia, Vakur og Eyja á hellulagðri bryggju undir heiðbláum himni"></button>
- <h2><span>Svo kom</span> <span>sólin</span></h2>
- <p>Göngutúr við vatnið í Stokkhólmi. Högna var með í för, bara ekki komin út enn þá.</p>
+<section class="stage kafli" data-flow data-bg="#2f74cf" data-ink="#ffffff" data-snow="0" data-rest=".5">
+ <div class="inng"><h2 class=man>Mars</h2><p>Góðir gestir, langstökk og fyrstu snúðarnir úti í sólinni.</p></div>
+ <div class="rima" data-myndir="fridur veitingar tcentralen langstokk snudur holl sodermalm lest"></div>
+</section>
+
+<section class="stage" data-flow data-bg="#6b35a6" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
+ <button class="ph t34" style="grid-column:1/8;--s:50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/vidurkenning.avif"><img loading="lazy" src="photos/vidurkenning.jpg" alt="Júlía brosir á sviði með innrammaða viðurkenningu"></picture></button>
+ <div class="stack" style="grid-column:8/13;margin-top:14vw"><div class="big">Smá stopp á Íslandi fyrir SVEF</div><p></p></div>
 </div></section>
 
-<section class="stage deep" id="island" data-name="Sumar" data-bg="#f2c12e" data-ink="#1c2748" data-snow="0" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
+<section class="stage" id="blom" data-name="Apríl" data-bg="#f4b9c5" data-ink="#5a1020" data-snow="0" data-rest=".6"><div class="pin">
+ <div class="film" data-film="blom" data-breitt><video muted loop playsinline preload="none" aria-label="Kirsuberjatré í fullum blóma í Stokkhólmi"></video></div>
+ <h2>Apríl</h2>
+</div></section>
+
+<section class="stage kafli" data-flow data-bg="#f4b9c5" data-ink="#5a1020" data-snow="0" data-rest=".5">
+ <div class="inng"><h2>Gröna lund, kirsuberjatré og kaka með sólgleraugu</h2></div>
+ <div class="rima" data-myndir="kirsuber grona kirsuber2 solgleraugu"></div>
+</section>
+
+<section class="stage deep hreint" id="afmaeli" data-bg="#0d0a09" data-ink="#ffffff" data-snow="0" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:14.5vw;--fm:16vw;--sky:26%">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/fjall.jpg" alt="Snævi þakin fjöll, gular sóleyjar og lúpína">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/afmaeli.avif"><img loading="lazy" src="photos/afmaeli.jpg" alt="Vakur blæs á kertin á afmæliskökunni í myrkri"></picture>
+  <div class="sky"><h2>Húrra, Vakur!</h2></div>
+ </div><p class="note">Kaka í rúmið á afmælisdaginn. Orðinn 10 ára!</p></div>
+</section>
+
+<section class="stage kafli" data-name="Maí" data-flow data-bg="#2c7a52" data-ink="#ffffff" data-snow="0" data-rest=".5">
+ <div class="inng"><h2 class=man>Maí</h2><p>Nesti í skóginum, sloppar við laugina og allt sem hægt er að gera úti.</p></div>
+ <div class="rima" data-myndir="lyfta skogarnesti sloppur laug bakpoki raudhus sup"></div>
+</section>
+
+<section class="stage" id="sf" data-flow data-bg="#f3efe9" data-ink="#3a1009" data-snow="0" data-rest=".5">
+ <h2>Jobba jobba!</h2>
+ <div class="duo">
+  <div class="tilt"><button class="ph"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sf-ganga.avif"><img loading="lazy" src="photos/sf-ganga.jpg" alt="Vinnufélagar á göngu undir trjám í sólinni"></picture></button></div>
+  <div class="tilt"><button class="ph"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sf-gata.avif"><img loading="lazy" src="photos/sf-gata.jpg" alt="Brosandi maður bendir á auglýsingaskilti á götuhorni í San Francisco"></picture></button></div>
+ </div>
+ <div class="fog"></div>
+ <p class="say">San Francisco með Sana.</p>
+</section>
+
+<section class="stage" data-flow data-bg="#f3efe9" data-ink="#3a1009" data-snow="0" data-rest=".5"><div class="wrap col" style="padding-top:0">
+ <button class="ph t34 half" style="grid-column:1/8;--s:50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sjor.avif"><img loading="lazy" src="photos/sjor.jpg" alt="Vinnufélagar borða saman við langborð við sjóinn"></picture></button>
+ <button class="ph t34 half" style="grid-column:8/13;margin-top:14vw;--s:-120px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/hadegi.avif"><img loading="lazy" src="photos/hadegi.jpg" alt="Vinnufélagar við hringborð á veitingastað"></picture></button>
+ <div class="stack" style="grid-column:1/7;margin-top:9vw"><div class="big" style="color:#e04a22">Working hard or hardly working?</div><p></p></div>
+</div></section>
+
+<section class="stage" data-flow data-bg="#e0522a" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
+ <button class="ph t34" style="grid-column:1/9;--s:40px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/marathon.avif"><img loading="lazy" src="photos/marathon.jpg" alt="Hugi veifar á hlaupum í miðri borg"></picture></button>
+ <div class="stack" style="grid-column:9/13;margin-top:12vw"><div class="big">42,2 kílómetrar og samt brosandi (amk fyrstu 20km eða svo)</div><p>Hugi hljóp maraþon í Stokkhólmi í lok maí með stórgóðum árangri.</p></div>
+ <div class="hlaup" style="grid-column:1/7;--s:30px"><div class="film" data-film="hlaup"><video muted loop playsinline preload="none" aria-label="Hugi hleypur hjá, veifar og hlær, og krakkarnir fagna við brautina"></video></div><button class="hljod" aria-pressed="false">Kveikja á hljóði</button></div>
+ <button class="ph t34" style="grid-column:7/13;margin-top:14vw;--s:-60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/mark.avif"><img loading="lazy" src="photos/mark.jpg" alt="Eyja og Hugi með medalíu eftir hlaupið"></picture></button>
+</div></section>
+
+<section class="stage kafli" data-name="Júní" data-flow data-bg="#dfeab8" data-ink="#24401f" data-snow="0" data-rest=".5">
+ <div class="inng"><h2 class=man>Júní</h2><p>Skólaslit, sumarföt og bumban komin vel af stað.</p></div>
+ <div class="rima" data-myndir="lyfta2 skolaslit systkin"></div>
+</section>
+
+<section class="stage part" id="sopi" data-bg="#1f63b5" data-ink="#ffffff" data-snow="0" data-rest=".8"><div class="pin">
+ <div class="film" data-film="sopi"><video muted loop playsinline preload="none" aria-label="Sopi af svaladrykk á bryggjunni, sprettur og svo stökk út í vatnið"></video></div>
+ <h2><span>Sænskur</span> <span>sumardraumur</span></h2>
+ <p>17. júní á bryggjunni.</p>
+ <button class="hljod" aria-pressed="false">Kveikja á hljóði</button>
+</div></section>
+
+<section class="stage deep" id="island" data-bg="#f2c12e" data-ink="#1c2748" data-snow="0" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
+ <div class="pin"><div class="world">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/fjall.avif"><img loading="lazy" src="photos/fjall.jpg" alt="Snævi þakin fjöll, gular sóleyjar og lúpína"></picture>
   <div class="sky"><h2>Ísland</h2></div>
   <img class="fg" loading="lazy" src="photos/fjall-fram.webp" alt="">
- </div><p class="note">Vakur og Eyja fóru heim til Íslands í sumar.</p></div>
+ </div><p class="note">Vakur og Eyja fóru heim til Íslands í sumar meðan foreldrarnir kláruðu að baka barn og flytja í nýja íbúð. Ömmur og afar á Íslandi tóku vel á móti þeim.</p></div>
 </section>
 
 <section class="stage" data-flow data-bg="#f2c12e" data-ink="#1c2748" data-snow="0" data-rest=".5"><div class="wrap col">
- <button class="ph t32" style="grid-column:1/10;--s:60px"><img loading="lazy" src="photos/batur.jpg" alt="Vakur og Eyja brosandi við borð um borð í ferju"></button>
- <button class="ph t34 half" style="grid-column:2/6;--s:-90px"><img loading="lazy" src="photos/dyna.jpg" alt="Sólbað á dýnu úti í garði"></button>
- <button class="ph t34 half" style="grid-column:7/13;margin-top:-10vw;--s:150px"><img loading="lazy" src="photos/gluggi.jpg" alt="Útsýni yfir Eyjafjörð út um stofuglugga"></button>
+ <button class="ph t32" style="grid-column:1/10;--s:60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/batur.avif"><img loading="lazy" src="photos/batur.jpg" alt="Vakur og Eyja brosandi við borð um borð í ferju"></picture></button>
+ <button class="ph t34 half" style="grid-column:2/6;--s:-90px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/dyna.avif"><img loading="lazy" src="photos/dyna.jpg" alt="Sólbað á dýnu úti í garði"></picture></button>
+ <button class="ph t34 half" style="grid-column:7/13;margin-top:-10vw;--s:150px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/gluggi.avif"><img loading="lazy" src="photos/gluggi.jpg" alt="Útsýni yfir Eyjafjörð út um stofuglugga"></picture></button>
 </div></section>
 
-<section class="stage" id="heima" data-name="Heima" data-flow data-bg="#141a42" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
+<section class="stage" id="heima" data-name="Júlí" data-flow data-bg="#141a42" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
  <h2 style="grid-column:1/-1;font-size:min(15.5vw,220px);margin-left:-.05em">Nýtt heimili</h2>
- <div class="lamp" style="grid-column:1/8;margin-top:1vw;--s:40px"><button class="ph t34"><img loading="lazy" src="photos/ibud.jpg" alt="Hillur með bókum, skrifborð og stóll í nýju íbúðinni"></button></div>
- <div class="stack" style="grid-column:8/13;margin-top:12vw"><div class="big">Fyrst þarf að finna rofann</div><p>Við fluttum í nýja íbúð í Stokkhólmi á árinu og erum búin að koma okkur vel fyrir.</p><button class="rofi" aria-pressed="false"><i></i><span>Kveikja</span></button></div>
- <div class="stack kaffi" style="grid-column:1/6;margin-top:12vw"><div class="big">Kósíkvöld</div><p>Popp, ís og allir bangsarnir með.</p></div>
- <button class="ph" style="grid-column:6/13;margin-top:7vw;aspect-ratio:1;--s:70px"><img loading="lazy" style="object-position:50% 88%" src="photos/popp.jpg" alt="Vakur og Eyja undir sæng með ís, popp og fullt af böngsum"></button>
- <div class="stack kaffi rod" style="grid-column:7/13;grid-row:4;margin-top:12vw"><div class="big">Uppáhaldskaffihús Huga og Eyju</div><p>Ein kaka á mann, að sjálfsögðu.</p></div>
- <button class="ph t34 half right rod" style="grid-column:1/6;grid-row:4;margin-top:4vw;--s:-70px"><img loading="lazy" src="photos/kokur.jpg" alt="Eyja við kaffihúsaborð með tvær kökusneiðar og logandi rautt kerti"></button>
+ <div class="lamp" style="grid-column:1/8;margin-top:1vw;--s:40px"><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/ibud.avif"><img loading="lazy" src="photos/ibud.jpg" alt="Hillur með bókum, skrifborð og stóll í nýju íbúðinni"></picture></button></div>
+ <div class="stack" style="grid-column:8/13;margin-top:12vw"><div class="big">Draumahillurnar hans Huga komnar í hús</div><p>Við fluttum í nýja íbúð í Stokkhólmi á árinu og erum búin að koma okkur vel fyrir.</p><button class="rofi" aria-pressed="false"><i></i><span>Kveikja</span></button></div>
+ <div class="stack kaffi" style="grid-column:1/6;margin-top:12vw"><div class="big">Tilbúin fyrir einn í viðbót</div><p>Sófinn kominn á sinn stað og bara beðið eftir Högnu.</p></div>
+ <button class="ph t34" style="grid-column:6/13;margin-top:7vw;--s:70px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/stofa.avif"><img loading="lazy" src="photos/stofa.jpg" alt="Björt stofa með ljósum sófa og svörtum vegglampa"></picture></button>
 </div></section>
 
-<section class="stage" id="hogna" data-name="Júlí" data-bg="#7d1420" data-snow="0" data-rest="1"><div class="pin">
+<section class="stage kafli" data-flow data-bg="#f7c9a3" data-ink="#4d0b14" data-snow="0" data-rest=".5">
+ <div class="inng"><h2>Síðustu dagarnir fjögur saman</h2><p>Afmæli, góður matur og löng bið.</p></div>
+ <div class="rima" data-myndir="spegill kaka33 nizza"></div>
+</section>
+
+<section class="stage" id="hogna" data-bg="#7d1420" data-snow="0" data-rest="1"><div class="pin">
  <div class="roll" role="img" aria-label="Fjögur verða fimm"><div>4</div><div>5</div></div>
- <div class="iris"><button class="see"><img loading="lazy" src="photos/hogna-faedd.jpg" alt="Julia horfir á Högnu nýfædda"></button></div>
+ <div class="iris"><button class="see"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/hogna-faedd.avif"><img loading="lazy" src="photos/hogna-faedd.jpg" alt="Júlía horfir á Högnu nýfædda"></picture></button></div>
  <h2>Velkomin í heiminn, elsku Högna</h2>
 </div></section>
 
 <section class="stage" data-flow data-bg="#7d1420" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
- <button class="ph t34 half" style="grid-column:1/6;--s:120px"><img loading="lazy" src="photos/hogna-kaffi.jpg" alt="Julia með Högnu í fanginu og appelsínugulan drykk í glasi"></button>
- <div class="stack" style="grid-column:7/13;margin-top:14vw"><div class="big">Hápunktur ársins, og engin samkeppni</div><p>Högna kom í heiminn í júlí. Vakur og Eyja eignuðust litla systur og síðan þá hefur verið aðeins meira fjör á heimilinu.</p></div>
- <button class="ph t34 half right" style="grid-column:7/11;margin-top:-9vw;--s:-110px"><img loading="lazy" src="photos/vagn.jpg" alt="Sumarganga með barnavagninn"></button>
+ <button class="ph t32" style="grid-column:1/-1;--s:30px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/faeding.avif"><img loading="lazy" src="photos/faeding.jpg" alt="Júlía með Högnu nýfædda í fanginu"></picture></button>
+ <div class="stack" style="grid-column:1/6;margin-top:7vw"><div class="big">23. júlí</div><p>Dagurinn sem allt breyttist, og allt varð eins og það átti að vera. Lóa frænka var viðstödd fæðinguna og tók þessar æðislegu myndir.</p></div>
+ <button class="ph t32" style="grid-column:6/13;margin-top:5vw;--s:60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/foreldrar.avif"><img loading="lazy" src="photos/foreldrar.jpg" alt="Hugi og Júlía horfa á Högnu"></picture></button>
+ <button class="ph t34" style="grid-column:1/8;margin-top:5vw;--s:40px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/systkini-hogna.avif"><img loading="lazy" src="photos/systkini-hogna.jpg" alt="Vakur og Eyja hitta Högnu í fyrsta sinn"></picture></button>
+ <div class="stack" style="grid-column:8/13;margin-top:14vw"><div class="big">Stóri bróðir og stóra systir</div><p>Vakur og Eyja að hitta litlu systur í fyrsta skipti.</p></div>
 </div></section>
 
-<section class="stage deep" id="haust" data-name="Haust" data-bg="#f2a922" data-ink="#3a1405" data-snow="0" data-leaves="1" data-rest=".1" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
+<section class="stage kafli afram" data-flow data-bg="#7d1420" data-ink="#ffffff" data-snow="0" data-rest=".5">
+ <div class="inng"><h2>Fyrsti dagurinn hennar</h2></div>
+ <div class="rima" data-myndir="faeding2 vagga kinn vakur-hogna skal fyrstu-kynni"></div>
+</section>
+
+<section class="stage" data-flow data-bg="#7d1420" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
+ <div class="hlaup vidmynd" style="grid-column:1/-1;margin-bottom:7vw"><div class="film" data-film="hogna-sefur" data-breitt><video muted loop playsinline preload="none" aria-label="Högna nýfædd, sofandi undir mjúku teppi"></video></div></div>
+ <button class="ph t34 half" style="grid-column:1/6;--s:120px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/hogna-kaffi.avif"><img loading="lazy" src="photos/hogna-kaffi.jpg" alt="Júlía með Högnu í fanginu og appelsínugulan drykk í glasi"></picture></button>
+ <div class="stack" style="grid-column:7/13;margin-top:14vw"><div class="big">Hápunktur ársins, og engin samkeppni</div><p>Góðir gestir komu að heimsækja hana og vera með okkur á þessum fallega tíma.</p></div>
+ <button class="ph t34 half right" style="grid-column:7/11;margin-top:-9vw;--s:-110px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/vagn.avif"><img loading="lazy" src="photos/vagn.jpg" alt="Sumarganga með barnavagninn"></picture></button>
+ <button class="ph t34" style="grid-column:2/12;margin-top:7vw;--s:30px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/fadmur.avif"><img loading="lazy" src="photos/fadmur.jpg" alt="Júlía með öll þrjú börnin í fanginu"></picture></button>
+</div></section>
+
+<section class="stage deep hreint" id="agust" data-name="Ágúst" data-bg="#2d6e8e" data-ink="#ffffff" data-snow="0" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:26vw;--fm:33vw;--sky:25%">
  <div class="pin"><div class="world">
-  <img loading="lazy" src="photos/haust.jpg" alt="Högnu lyft hátt upp undir gulum hlyni">
+  <div class="film" data-film="vatn"><video muted loop playsinline preload="none" aria-label="Kyrrt vatn, trjágreinar og fólk á bryggju í sólinni"></video></div>
+  <div class="sky"><h2>Ágúst</h2></div>
+ </div></div>
+</section>
+
+<section class="stage kafli" data-flow data-bg="#2d6e8e" data-ink="#ffffff" data-snow="0" data-rest=".5">
+ <div class="inng"><h2>Allir vildu hitta Högnu</h2><p></p></div>
+ <div class="rima" data-myndir="polaroid2 grill hond systur fang hallargardur horn is eldhus golfid utsyni"></div>
+</section>
+
+<section class="stage" id="orlof" data-flow data-bg="#2d6e8e" data-ink="#ffffff" data-snow="0" data-rest=".5"><div class="wrap col">
+ <div class="stack" style="grid-column:1/6;margin-top:16vw;--s:-40px"><div class="big">Orlofsgöngur með vagninn</div><p></p></div>
+ <div class="hlaup" style="grid-column:6/13;aspect-ratio:3/4;--s:50px"><div class="film" data-film="orlof"><video muted loop playsinline preload="none" aria-label="Hugi á göngu með barnavagninn undir grátvíði við vatnið" style="object-position:50% 62%;background:#1f4a5f"></video></div></div>
+</div></section>
+
+<section class="stage kafli" data-name="September" data-flow data-bg="#1f5560" data-ink="#ffffff" data-snow="0" data-rest=".5">
+ <div class="inng"><h2 class=man>September</h2><p>Skák, brunch í garðinum og kósíkvöld með poppi, ís og öllum böngsunum.</p></div>
+ <div class="rima" data-myndir="skak eyja-hogna systur2 gardur popp"></div>
+</section>
+
+<section class="stage deep" id="haust" data-name="Október" data-bg="#f2a922" data-ink="#3a1405" data-snow="0" data-leaves="1" data-rest=".1" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)))">
+ <div class="pin"><div class="world">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/haust.avif"><img loading="lazy" src="photos/haust.jpg" alt="Högnu lyft hátt upp undir gulum hlyni"></picture>
   <div class="sky"><h2>Haust</h2></div>
+  <canvas class="fjuk" aria-hidden="true"></canvas>
   <img class="fg" loading="lazy" src="photos/haust-fram.webp" alt="">
  </div></div>
 </section>
 
 <section class="stage" data-flow data-bg="#f2a922" data-ink="#3a1405" data-snow="0" data-leaves="1" data-rest=".5"><div class="wrap col">
- <button class="ph t34" style="grid-column:1/8;--s:50px"><img loading="lazy" src="photos/laufvagn.jpg" alt="Högna í vagninum með gul haustlauf allt um kring"></button>
- <div class="stack" style="grid-column:8/13;margin-top:14vw"><div class="big">Fyrsta haustið hennar Högnu</div><p>Hún lá í vagninum og fylgdist með laufunum falla. Við hin drukkum kaffi.</p></div>
- <button class="ph t34 half" style="grid-column:2/7;margin-top:3vw;--s:-60px"><img loading="lazy" src="photos/kaffi.jpg" alt="Hugi með kaffibolla og snúð í haustsólinni"></button>
- <button class="ph t34 half" style="grid-column:7/13;margin-top:-9vw;--s:110px"><img loading="lazy" src="photos/blom.jpg" alt="Eyja með skólatöskuna að skoða blómvendi"></button>
- <div class="stack" style="grid-column:1/6;margin-top:12vw"><div class="big">Svo kólnaði, og þá kom bangsagallinn</div></div>
- <button class="ph t34 half right" style="grid-column:7/12;margin-top:5vw;--s:-50px"><img loading="lazy" src="photos/bangsi.jpg" alt="Högna í bangsagalla, í fangi við skærgulan trefil"></button>
+ <button class="ph t34" style="grid-column:1/8;--s:50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/laufvagn.avif"><img loading="lazy" src="photos/laufvagn.jpg" alt="Högna í vagninum með gul haustlauf allt um kring"></picture></button>
+ <div class="stack" style="grid-column:8/13;margin-top:14vw"><div class="big">Fyrsta haustið hennar Högnu</div><p>Hún lá í vagninum og fylgdist með laufunum falla.</p></div>
+ <button class="ph t34 half" style="grid-column:2/7;margin-top:3vw;--s:-60px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/grasker2.avif"><img loading="lazy" src="photos/grasker2.jpg" alt="Eyja við fullan vagn af graskerum"></picture></button>
+ <button class="ph t34 half" style="grid-column:7/13;margin-top:-9vw;--s:110px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/blom.avif"><img loading="lazy" src="photos/blom.jpg" alt="Eyja með skólatöskuna að skoða blómvendi"></picture></button>
+ <div class="stack" style="grid-column:1/6;margin-top:12vw"><div class="big">Kíktum til Íslands og hittum Unu (og ansi marga aðra)</div></div>
+ <button class="ph t34 half right" style="grid-column:7/12;margin-top:5vw;--s:-50px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/bangsi.avif"><img loading="lazy" src="photos/bangsi.jpg" alt="Högna í bangsagalla, í fangi við skærgulan trefil"></picture></button>
 </div></section>
 
-<section class="stage" id="italia" data-name="Ítalía" data-bg="#e8794f" data-snow="0" data-rest="0"><div class="pin">
+<section class="stage kafli afram" data-flow data-bg="#f2a922" data-ink="#3a1405" data-snow="0" data-leaves="1" data-rest=".5">
+ <div class="inng"><h2>Grasker, göngutúrar og gott fólk</h2></div>
+ <div class="rima" data-myndir="grasker bakstur kanina julia-heima hofn fang2 vollur ganga"></div>
+</section>
+
+<section class="stage" id="italia" data-bg="#e8794f" data-snow="0" data-rest="0"><div class="pin">
  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="k" viewBox="0 0 30 150" overflow="visible"><path d="M15 0C27 40 32 96 24 138q-9 8-18 0C-2 96 3 40 15 0z" fill="var(--h4)"/><path d="M15 0C27 40 32 96 24 138q-4 4-9 4C22 96 21 40 15 0z" fill="#0003"/></symbol>
   <g id="hus"><path d="M50 80h120v68H50z" fill="var(--w)"/><path d="M170 80h54v68h-54z" fill="var(--w)"/><path d="M170 80h54v68h-54z" fill="#0002"/><path d="M38 82l62-34h112l24 34z" fill="var(--roof)"/><path d="M0 0h50v150H0z" fill="var(--w)"/><path d="M32 0h18v150H32z" fill="#0002"/><path d="M-8 2l33-26L58 2z" fill="var(--roof)"/><path d="M14 22q8-10 16 0v20H14zM72 100h16v22H72zM104 100h16v22h-16zM136 100h16v22h-16z" fill="var(--lamp)"/></g>
@@ -283,13 +509,22 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
  <svg class="land far" viewBox="0 0 5760 500" aria-hidden="true"><use href="#f"/><use href="#f" x="1440"/><use href="#f" x="2880"/><use href="#f" x="4320"/></svg>
  <svg class="land mid" viewBox="0 0 5760 500" aria-hidden="true"><use href="#m"/><use href="#m" x="1440"/><use href="#m" x="2880"/><use href="#m" x="4320"/></svg>
  <div class="track">
-  <div class="txt"><h2>Tveir<br>á Ítalíu</h2><p>Vakur og Hugi fóru saman í feðgaferð til Ítalíu, með viðkomu í Zürich.</p></div>
-  <figure style="--r:-2deg"><figcaption>Fyrst Zürich</figcaption><button class="ph t34"><img src="photos/zurich.jpg" loading="lazy" alt="Vakur með bakpoka við sporvagn í Zürich"></button></figure>
-  <figure style="--t:14svh;--r:1.5deg"><figcaption>Snitsel handa öllum</figcaption><button class="ph t34"><img src="photos/snitsel.jpg" loading="lazy" alt="Vakur með snitsel og franskar á veitingastað í Zürich"></button></figure>
-  <figure style="--t:7svh;--r:-1deg"><figcaption>Svo suður, á blæjubíl</figcaption><button class="ph t34"><img src="photos/blaeja.jpg" loading="lazy" alt="Vakur og Hugi brosandi í blæjubíl undir heiðbláum himni"></button></figure>
-  <figure style="--t:13svh;--r:2deg"><figcaption>Beint út í öldurnar</figcaption><button class="ph t34"><img src="photos/oldur.jpg" loading="lazy" alt="Skælbrosandi í öldunum á ströndinni"></button></figure>
-  <figure style="--t:8svh;--r:-1.5deg"><figcaption>Skipstjórinn</figcaption><button class="ph t34"><img src="photos/sigling.jpg" loading="lazy" alt="Vakur við stýrið á seglbáti með kastala í baksýn"></button></figure>
-  <div class="txt"><h2>Yndislegt</h2><p>Og svo aftur heim til Stokkhólms.</p></div>
+  <div class="txt"><h2>Tveir<br>á Ítalíu</h2><p>Vakur og Hugi fóru saman í 10 ára afmælis feðgaferð til Ítalíu, með viðkomu í Zürich.</p></div>
+  <figure style="--r:-2deg"><figcaption>Fyrst Zürich</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/zurich.avif"><img src="photos/zurich.jpg" loading="lazy" alt="Vakur með bakpoka við sporvagn í Zürich"></picture></button></figure>
+  <figure style="--t:13svh;--r:1.5deg"><figcaption>Heimili súkkulaðsins</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sukkuladihus.avif"><img src="photos/sukkuladihus.jpg" loading="lazy" alt="Vakur með útbreiddan faðm fyrir framan súkkulaðisafn Lindt"></picture></button></figure>
+  <figure style="--t:7svh;--r:-1deg"><figcaption>Smakkað af brunninum</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sukkuladi.avif"><img src="photos/sukkuladi.jpg" loading="lazy" alt="Vakur smakkar súkkulaði við stóran súkkulaðibrunn"></picture></button></figure>
+  <figure style="--t:14svh;--r:1.5deg"><figcaption>Snitsel handa öllum</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/snitsel.avif"><img src="photos/snitsel.jpg" loading="lazy" alt="Vakur með snitsel og franskar á veitingastað í Zürich"></picture></button></figure>
+  <figure class="breid" style="--t:16svh;--r:1deg"><figcaption>Palermo í ljósaskiptunum</figcaption><button class="ph t32"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/palermo2.avif"><img src="photos/palermo2.jpg" loading="lazy" alt="Vakur við höfnina í Palermo undir bleikum himni"></picture></button></figure>
+  <figure style="--t:8svh;--r:-1.5deg"><figcaption>Pítsa, auðvitað</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/pitsa.avif"><img src="photos/pitsa.jpg" loading="lazy" alt="Vakur borðar pítsu við rauðan vegg"></picture></button></figure>
+  <figure style="--t:13svh;--r:2deg"><figcaption>Og svo önnur pítsa</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/pitsa2.avif"><img src="photos/pitsa2.jpg" loading="lazy" alt="Vakur sker pítsu á veitingastað úti á götu að kvöldi"></picture></button></figure>
+  <figure style="--t:12svh;--r:1.5deg"><figcaption>Bleikasti himinn ársins</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/palermo.avif"><img src="photos/palermo.jpg" loading="lazy" alt="Vakur brosir undir bleikum kvöldhimni"></picture></button></figure>
+  <figure style="--t:7svh;--r:-1deg"><figcaption>Svo áfram á blæjubíl</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/blaeja.avif"><img src="photos/blaeja.jpg" loading="lazy" alt="Vakur og Hugi brosandi í blæjubíl undir heiðbláum himni"></picture></button></figure>
+  <figure style="--t:13svh;--r:2deg"><figcaption>Beint út í öldurnar</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/oldur.avif"><img src="photos/oldur.jpg" loading="lazy" alt="Skælbrosandi í öldunum á ströndinni"></picture></button></figure>
+  <figure style="--t:8svh;--r:-1.5deg"><figcaption>Skipstjórinn</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/sigling.avif"><img src="photos/sigling.jpg" loading="lazy" alt="Vakur við stýrið á seglbáti með kastala í baksýn"></picture></button></figure>
+  <figure style="--t:13svh;--r:1.5deg"><figcaption>Morgunkaffi</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/morgunkaffi.avif"><img src="photos/morgunkaffi.jpg" loading="lazy" alt="Hugi drekkur kaffi við lítið borð í þröngri götu"></picture></button></figure>
+  <figure style="--t:7svh;--r:-1deg"><figcaption>Hvað er hinum megin?</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/kikt.avif"><img src="photos/kikt.jpg" loading="lazy" alt="Vakur kíkir yfir gamlan steinvegg"></picture></button></figure>
+  <figure style="--t:12svh;--r:2deg"><figcaption>Uppi á Etnu</figcaption><button class="ph t34"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/eldfjall.avif"><img src="photos/eldfjall.jpg" loading="lazy" alt="Vakur á göngu í svörtum eldfjallajarðvegi"></picture></button></figure>
+  <div class="txt"><h2>Svo frábær<br>ferð</h2><p>Og svo aftur heim til Stokkhólms.</p></div>
  </div>
  <svg class="land near" viewBox="0 0 8640 500" aria-hidden="true"><use href="#n"/><use href="#n" x="1440"/><use href="#n" x="2880"/><use href="#n" x="4320"/><use href="#n" x="5760"/><use href="#n" x="7200"/></svg>
  <div class="road"></div>
@@ -303,77 +538,529 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
  </svg></button>
 </div></section>
 
-<section class="stage" id="gestir" data-name="Gestir" data-bg="#1c4a3b" data-ink="#ffffff" data-snow="0" data-rest="1"><div class="pin">
- <div><h2>Takk fyrir komuna</h2><p>Kæru þið sem heimsóttuð okkur til Stokkhólms í ár, takk fyrir samveruna. Dyrnar standa ykkur alltaf opnar, og það er pláss fyrir fleiri á næsta ári.</p>
- <button class="bjalla"><i></i><span>Hringja bjöllunni</span></button></div>
- <div class="dyr"><button class="ph"><img loading="lazy" src="photos/gestur.jpg" alt="Haustganga með gesti og barnavagn við gullið tré"></button>
- <button class="hurd" aria-label="Opna dyrnar"><svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h200v300H0z" fill="#c11f2b"/><g fill="#a81824"><path d="M22 150h70v122H22zM108 150h70v122h-70z"/></g><g fill="none" stroke="#e0525c" stroke-width="2"><path d="M22 272V150h70M108 272V150h70"/></g><g id="krans"></g><path d="M100 118l-20 22 9 1 3 9 12-26 12 26 3-9 9-1z" fill="#f2c12e"/><circle cx="101" cy="117" r="7" fill="#f7d566"/><rect x="6.5" y="150" width="9" height="34" rx="4.5" fill="#f2c12e"/><circle cx="11" cy="158" r="6.5" fill="#f7d566"/></svg></button></div>
-</div></section>
-
-<section class="stage" id="sf" data-name="Sana" data-flow data-bg="#f3efe9" data-ink="#3a1009" data-snow="0" data-rest=".5">
- <h2>Hugi hjá Sana</h2>
- <div class="duo">
-  <div class="tilt"><button class="ph"><img loading="lazy" src="photos/sf-ganga.jpg" alt="Vinnufélagar á göngu undir trjám í sólinni"></button></div>
-  <div class="tilt"><button class="ph"><img loading="lazy" src="photos/sf-gata.jpg" alt="Brosandi maður bendir á auglýsingaskilti á götuhorni í San Francisco"></button></div>
- </div>
- <div class="fog"></div>
- <p class="say">Í maí fór Hugi í frábæra vinnuferð til San Francisco með Sana.</p>
+<section class="stage deep hreint" id="november" data-name="Nóvember" data-bg="#34406e" data-ink="#ffffff" data-snow="0.4" data-rest=".2" style="--pan:min(0px,calc(100svh - max(133.3vw,115.3svh)));--fs:18vw;--fm:20.5vw;--sky:22%">
+ <div class="pin"><div class="world">
+  <picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/svell.avif"><img loading="lazy" src="photos/svell.jpg" alt="Eyja og Vakur drekka kakó á skautasvellinu undir ljósaseríum"></picture>
+  <div class="sky"><h2>Nóvember</h2></div>
+ </div></div>
 </section>
 
-<section class="stage" data-flow data-bg="#f3efe9" data-ink="#3a1009" data-snow="0" data-rest=".5"><div class="wrap col" style="padding-top:0">
- <button class="ph t34 half" style="grid-column:1/8;--s:50px"><img loading="lazy" src="photos/sjor.jpg" alt="Vinnufélagar borða saman við langborð við sjóinn"></button>
- <button class="ph t34 half" style="grid-column:8/13;margin-top:14vw;--s:-120px"><img loading="lazy" src="photos/hadegi.jpg" alt="Vinnufélagar við hringborð á veitingastað"></button>
- <div class="stack" style="grid-column:1/7;margin-top:9vw"><div class="big" style="color:#e04a22">Gott fólk og góður matur</div><p>Langborð við sjóinn, hlýtt horn á veitingastað og svo jólagleði í sparifötunum.</p></div>
- <button class="ph t34 half right" style="grid-column:7/12;--s:90px"><img loading="lazy" src="photos/jolagledi.jpg" alt="Vinnufélagar í sparifötunum á jólagleði Sana"></button>
+<section class="stage kafli" data-flow data-bg="#34406e" data-ink="#ffffff" data-snow="0.4" data-rest=".5">
+ <div class="inng"><h2>Fótbolti, kökur og mikið knús</h2><p>Vakur í boltanum, Eyja á kaffihúsinu og Högna í miðjunni á öllu.</p></div>
+ <div class="rima" data-myndir="kaffi bolti bolti2 maedgur hogna-nov systur3 kokur"></div>
+</section>
+
+<section class="stage" data-name="Desember" data-flow data-bg="#c11f2b" data-ink="#ffffff" data-snow="1" data-rest=".5"><div class="wrap col">
+ <h2 style="grid-column:1/-1;font-size:min(17vw,240px);margin-left:-.05em">Desember</h2>
+ <button class="ph t32" style="grid-column:1/-1;margin-top:2vw;--s:30px"><picture><source media="(max-width:700px),(max-height:500px)" type="image/avif" srcset="photos/m/gamlastan.avif"><img loading="lazy" src="photos/gamlastan.jpg" alt="Fjölskyldan í þröngri götu með jólaskrauti í Stokkhólmi"></picture></button>
+ <div class="stack" style="grid-column:1/10;margin-top:4vw"><div class="big">Kakó í bænum og jólagleði í sparifötunum</div><p>Og nú eru jólin að koma.</p></div>
 </div></section>
 
-<section class="stage" id="lok" data-name="Jól" data-flow data-bg="#a51622" data-ink="#ffffff" data-snow="1.3" data-rest="1">
+<section class="stage" id="lok" data-flow data-bg="#a51622" data-ink="#ffffff" data-snow="1.3" data-rest="1">
  <h2>Sjáumst<br>á nýju ári</h2>
  <p class="hint">Dragðu myndirnar til, eða hristu allt saman.</p>
  <div id="pile"></div>
  <button id="hrista">Hrista</button>
- <p class="hint">Jólakveðja, Hugi, Julia, Vakur, Eyja og Högna</p>
+ <p class="hint">Jólakveðja, Hugi, Júlía, Vakur, Eyja og Högna</p>
 </section>
 
+<button id="mal" lang="en">In English</button>
 <nav id="dock" class="off" aria-label="Kaflar"><b></b></nav>
-<dialog id="syna" aria-label="Myndir"><button id="loka" aria-label="Loka">✕</button><button id="fyrri" aria-label="Fyrri mynd">←</button><button id="naesta" aria-label="Næsta mynd">→</button><div id="rail"></div></dialog>
+<dialog id="syna" aria-label="Myndir"><button id="loka" aria-label="Loka">✕</button><button id="fyrri" aria-label="Fyrri mynd">←</button><button id="naesta" aria-label="Næsta mynd">→</button><div id="rail"></div><div id="filma"></div></dialog>
 
 <script>{
+const PHONE='(max-width:700px),(max-height:500px)';
+// phones get a smaller copy of each photo from photos/m; if one is missing, the full photo is used
+const pic=(n,img)=>`<picture><source media="${PHONE}" type="image/avif" srcset="photos/m/${n}.avif">${img}</picture>`;
+addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.parentElement.querySelector('source')?.remove()},true);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// English: every Icelandic text on the page and its translation, "icelandic|english". A text that is missing here stays Icelandic
+const EN=new Map(`Skrunaðu ↓|Scroll ↓
+Elsku vinir og fjölskylda. Við óskum ykkur gleðilegra jóla og farsæls komandi árs, með þökkum fyrir allt gamalt og gott. Komið með okkur í gegnum árið.|Dear friends and family. We wish you a merry Christmas and a happy new year, with thanks for all the good times. Come with us through the year.
+Jólakveðja 2026|Christmas card 2026
+Janúar|January
+Febrúar|February
+Mars|March
+Apríl|April
+Maí|May
+Júní|June
+Júlí|July
+Ágúst|August
+September|September
+Október|October
+Nóvember|November
+Desember|December
+Vor|Spring
+Sumar|Summer
+Haust|Autumn
+Árið byrjaði á sænskum vetraríþróttum|The year began with Swedish winter sports
+Það snjóaði og snjóaði, og við vorum úti eins mikið og við gátum.|It snowed and snowed, and we were outside as much as we could be.
+Fylgjast með börnunum skauta|Watching the kids skate
+Hugi og Eyja fá sér smá ítalskt snarl|Hugi and Eyja having a little Italian snack
+Fengum frábærar vinkonur í heimsókn frá Íslandi <3|Wonderful friends came to visit from Iceland <3
+Lítill|A secret
+leynisnúður|little bun
+Lítill sænskur bulle á leiðinni!|A little Swedish bulle on the way!
+Húrra,|Hooray,
+7 ára Eyja!|Eyja is 7!
+Kaka í rúmið að morgni 25. janúar.|Cake in bed on the morning of 25 January.
+Kveikja á hljóði|Turn sound on
+Slökkva á hljóði|Turn sound off
+Spila myndbönd|Play videos
+Säfsen|Säfsen
+í vetrarfríinu|winter break
+Vakur á bretti, Eyja á skíðum. Við fórum líka oft á skíði í brekkunni í hverfinu.|Vakur on a snowboard, Eyja on skis. We often skied on our neighbourhood slope too.
+Skíði, skautar og stórar fréttir|Skis, skates and big news
+Í febrúar sögðu Vakur og Eyja frá því að þau ættu von á systkini.|In February, Vakur and Eyja announced that they had a sibling on the way.
+Kvöld í brekkunni|An evening on the slope
+Vakur og Eyja færa fréttirnar|Vakur and Eyja break the news
+Sól og skíði|Sun and skis
+Skautar í miðbænum|Skating in the city centre
+Pylsupása í Säfsen|Hot dog break in Säfsen
+Svo kom|Then came
+vorið|spring
+Göngutúr við kanalinn í hverfinu. Högna var með í för, bara ekki komin út ennþá.|A walk by the canal in our neighbourhood. Högna came along, she just wasn't out yet.
+Góðir gestir, langstökk og fyrstu snúðarnir úti í sólinni.|Good guests, long jump and the first cinnamon buns out in the sun.
+Amma og afi komin í heimsókn|Grandma and grandpa came to visit
+Kjötbollur! Sænskt og gott.|Meatballs! Swedish and delicious.
+Undir borginni|Beneath the city
+Vakur að keppa í langstökki|Vakur competing in the long jump
+Snúður í sólinni eftir skóla|A bun in the sun after school
+Fleiri frábærir gestir mættir til Stokkhólms.|More wonderful guests arrived in Stockholm.
+Lóa í sól á Södermalm|Lóa in the sun on Södermalm
+Í lestinni|On the train
+Smá stopp á Íslandi fyrir SVEF|A quick stop in Iceland for SVEF
+Gröna lund, kirsuberjatré og kaka með sólgleraugu|Gröna Lund, cherry trees and a cake in sunglasses
+Kirsuberjatrén blómstruðu og bumban stækkaði|The cherry trees bloomed and the bump grew
+Í Gröna lund í tilefni afmælis Vakurs|At Gröna Lund for Vakur's birthday
+Amma komin aftur í heimsókn|Grandma back for another visit
+Kaka með sólgleraugu|A cake in sunglasses
+Húrra, Vakur!|Hooray, Vakur!
+Kaka í rúmið á afmælisdaginn. Orðinn 10 ára!|Cake in bed on his birthday. Ten years old!
+Nesti í skóginum, sloppar við laugina og allt sem hægt er að gera úti.|Picnics in the forest, bathrobes by the pool and some outdoor fun things
+Bumban alltaf að stækka|The bump keeps growing
+Afmælisferð Huga, nesti á leiðinni|Hugi's birthday trip, with a picnic on the way
+Hugi afmælisbarn fékk hótellúxusferð í Skerjagarðinum, bongó!|Birthday boy Hugi got a luxury hotel getaway in the archipelago. Glorious sunshine!
+Við laugina|By the pool
+Vakur fór með skólanum í 10km göngu og gistingu í tjaldi í skóginum. Mikið fjör!|Vakur went on a 10 km hike with his school and camped in the forest. So much fun!
+Vorið og góða veðrið kom snemma|Spring and the good weather came early
+Vakur á SUP bretti í hverfinu|Vakur paddleboarding in our neighbourhood
+Jobba jobba!|Jobba jobba!
+San Francisco með Sana.|San Francisco with Sana.
+Working hard or hardly working?|Working hard or hardly working?
+42,2 kílómetrar og samt brosandi (amk fyrstu 20km eða svo)|42.2 kilometres and still smiling (for the first 20 or so, at least)
+Hugi hljóp maraþon í Stokkhólmi í lok maí með stórgóðum árangri.|Hugi ran the Stockholm marathon at the end of May, and did brilliantly.
+Skólaslit, sumarföt og bumban komin vel af stað.|Last day of school, summer clothes and a bump well on its way.
+Bumban í lyftunni, aftur|The bump in the lift, again
+Skólaslit í Lugnets Skola|Last day of school at Lugnets Skola
+Komin í sumarfrí! Stoltust í heimi af þessum meisturum.|Summer holidays! The proudest parents in the world of these two champions.
+Sænskur|Swedish
+sumardraumur|summer dream
+17. júní á bryggjunni.|17 June on the jetty.
+Ísland|Iceland
+Vakur og Eyja fóru heim til Íslands í sumar meðan foreldrarnir kláruðu að baka barn og flytja í nýja íbúð. Ömmur og afar á Íslandi tóku vel á móti þeim.|Vakur and Eyja went home to Iceland this summer while their parents finished baking a baby and moving into a new apartment. Their grandparents in Iceland took wonderful care of them.
+Nýtt heimili|A new home
+Draumahillurnar hans Huga komnar í hús|Hugi's dream shelves have arrived
+Við fluttum í nýja íbúð í Stokkhólmi á árinu og erum búin að koma okkur vel fyrir.|We moved into a new apartment in Stockholm this year and have settled in nicely.
+Slökkva|Lights off
+Kveikja|Lights on
+Tilbúin fyrir einn í viðbót|Ready for one more
+Sófinn kominn á sinn stað og bara beðið eftir Högnu.|The sofa in its place, and now just waiting for Högna.
+Síðustu dagarnir fjögur saman|The last days as a family of four
+Afmæli, góður matur og löng bið.|A birthday, good food and a long wait.
+Tvö í spegli, þrjú í raun|Two in the mirror, three in reality
+Júlía 33 ára|Júlía turns 33
+Afmælisdinner á 38v+5d|Birthday dinner at 38w+5d
+Velkomin í heiminn, elsku Högna|Welcome to the world, dear Högna
+Dagurinn sem allt breyttist, og allt varð eins og það átti að vera. Lóa frænka var viðstödd fæðinguna og tók þessar æðislegu myndir.|The day everything changed, and everything became just as it should be. Auntie Lóa was there for the birth and took these amazing photos.
+Stóri bróðir og stóra systir|Big brother and big sister
+Vakur og Eyja að hitta litlu systur í fyrsta skipti.|Vakur and Eyja meeting their little sister for the first time.
+Fyrsti dagurinn hennar|Her first day
+Fyrsta teygjan|The first stretch
+Nýkomin í heiminn|Brand new to the world
+Stoltur stóri bróðir|A proud big brother
+Skál fyrir Högnu|A toast to Högna
+Fyrstu kynni|First meeting
+Hápunktur ársins, og engin samkeppni|The highlight of the year, no contest
+Góðir gestir komu að heimsækja hana og vera með okkur á þessum fallega tíma.|Dear guests came to visit her and be with us at this beautiful time.
+Allir vildu hitta Högnu|Everyone wanted to meet Högna
+Í Lóu frænku fangi|In auntie Lóa's arms
+Fórum í smá frí með ömmu og afa|A little holiday with grandma and grandpa
+Tveggja vikna|Two weeks old
+Systur|Sisters
+Þórhallur frændi kominn|Uncle Þórhallur is here
+Ís í hallargarðinum|Ice cream in the palace gardens
+Södermalm rölt|A stroll on Södermalm
+Hugi og smá ís|Hugi and a little ice cream
+Eyja komin með stundaskrá fyrir nýtt skólaár|Eyja has her timetable for the new school year
+Pabbi og Högna|Dad and Högna
+Viktor í heimsókn í Stokkhólmi|Viktor visiting Stockholm
+Orlofsgöngur með vagninn|Parental leave walks with the pram
+Skák, brunch í garðinum og kósíkvöld með poppi, ís og öllum böngsunum.|Chess, brunch in the garden and cosy nights with popcorn, ice cream and all the teddies.
+Skákmeistarar|Chess champions
+Eyja og Högna|Eyja and Högna
+Systur í sófanum|Sisters on the sofa
+Cornershop með Örnu|Cornershop with Arna
+Kósíkvöld|A cosy night in
+Fyrsta haustið hennar Högnu|Högna's first autumn
+Hún lá í vagninum og fylgdist með laufunum falla.|She lay in her pram and watched the leaves fall.
+Kíktum til Íslands og hittum Unu (og ansi marga aðra)|We popped over to Iceland and met Una (and quite a few others)
+Grasker, göngutúrar og gott fólk|Pumpkins, walks and good people
+Graskersuppskeran|The pumpkin harvest
+Eyja bakar|Eyja baking
+Kanína|Bunny
+Júlía og Högna heima|Júlía and Högna at home
+Göngutúr við höfnina|A walk by the harbour
+Afi Hlynur kominn í heimsókn|Grandpa Hlynur came to visit
+Á hliðarlínunni|On the sidelines
+Frábær dagsferð til Värmdö|A great day trip to Värmdö
+Tveir|Two
+á Ítalíu|in Italy
+Vakur og Hugi fóru saman í 10 ára afmælis feðgaferð til Ítalíu, með viðkomu í Zürich.|Vakur and Hugi went on a father and son trip to Italy for Vakur's 10th birthday, with a stop in Zürich.
+Fyrst Zürich|First, Zürich
+Heimili súkkulaðsins|The home of chocolate
+Smakkað af brunninum|A taste of the fountain
+Snitsel handa öllum|Schnitzel for everyone
+Palermo í ljósaskiptunum|Palermo at twilight
+Pítsa, auðvitað|Pizza, of course
+Og svo önnur pítsa|And then another pizza
+Bleikasti himinn ársins|The pinkest sky of the year
+Svo áfram á blæjubíl|Then onwards in a convertible
+Beint út í öldurnar|Straight into the waves
+Skipstjórinn|The captain
+Morgunkaffi|Morning coffee
+Hvað er hinum megin?|What's on the other side?
+Uppi á Etnu|Up on Etna
+Svo frábær|What a great
+ferð|trip
+Og svo aftur heim til Stokkhólms.|And then back home to Stockholm.
+Tút tút!|Beep beep!
+Fótbolti, kökur og mikið knús|Football, cakes and lots of cuddles
+Vakur í boltanum, Eyja á kaffihúsinu og Högna í miðjunni á öllu.|Vakur at football, Eyja at the café and Högna in the middle of it all.
+Kaffi í haustsólinni|Coffee in the autumn sun
+Vakur í boltanum|Vakur at football
+Allt lagt í sölurnar|Giving it everything
+Mæðgur|Mother and daughter
+Högna|Högna
+Systraspjall|Sister talk
+Hugi og Eyja á uppáhaldskaffihúsinu|Hugi and Eyja at their favourite café
+Kakó í bænum og jólagleði í sparifötunum|Cocoa in town and Christmas cheer in our finest
+Og nú eru jólin að koma.|And now Christmas is coming.
+Sjáumst|See you
+á nýju ári|next year
+Dragðu myndirnar til, eða hristu allt saman.|Drag the photos around, or shake it all up.
+Hrista|Shake
+Jólakveðja, Hugi, Júlía, Vakur, Eyja og Högna|Merry Christmas from Hugi, Júlía, Vakur, Eyja and Högna
+Á skautum undir ljósunum|Skating under the lights
+Hádegismatur|Lunch
+Tveir snúðar og ein sónarmynd|Two buns and one ultrasound picture
+Efst í brekkunni|At the top of the slope
+Á færibandinu|On the magic carpet
+Pylsupása|Hot dog break
+Snúður í sólinni|A bun in the sun
+Júlía með viðurkenningu fyrir gæluverkefni ársins|Júlía with the award for pet project of the year
+Göngutúr við vatnið|A walk by the water
+Vakur á afmæli|Vakur's birthday
+Bumban í lyftunni|The bump in the lift
+Nesti í skóginum|A picnic in the forest
+Vakur á bretti|Vakur on a board
+San Francisco með Sana|San Francisco with Sana
+Langborð við sjóinn|A long table by the sea
+Hádegismatur með Sana|Lunch with Sana
+Hugi á fullri ferð|Hugi at full speed
+Komið í mark|Across the finish line
+Skólaslit|Last day of school
+Komin í sumarfrí|Summer holidays
+Svaladrykkur í sólinni|A cool drink in the sun
+Um borð í ferju|On board a ferry
+Eyjafjörður út um gluggann|Eyjafjörður through the window
+Sólbað í garðinum|Sunbathing in the garden
+Nýja íbúðin|The new apartment
+Stofan|The living room
+33 ára|33 years old
+Velkomin í heiminn|Welcome to the world
+Júlía og Högna|Júlía and Högna
+Júlía og Högna, kinn við kinn|Júlía and Högna, cheek to cheek
+Hugi, Júlía og Högna|Hugi, Júlía and Högna
+Vakur og Eyja hitta Högnu|Vakur and Eyja meet Högna
+Högna nýfædd|Högna, newborn
+Við vatnið|By the lake
+Öll í einum faðmi|All in one hug
+Júlía og Högna úti í sólinni|Júlía and Högna out in the sun
+Sumarganga með vagninn|A summer walk with the pram
+Orlofsganga með vagninn|A parental leave walk with the pram
+Úr nógu að velja|Plenty to choose from
+Blóm á leið heim úr skólanum|Flowers on the way home from school
+Haustganga|An autumn walk
+Fyrsta haustið|The first autumn
+Laufin falla|The leaves are falling
+Vakur í Zürich|Vakur in Zürich
+Bleikur himinn í Palermo|A pink sky in Palermo
+Við höfnina í Palermo|By the harbour in Palermo
+Á blæjubíl|In the convertible
+Bangsagallinn|The teddy bear suit
+Uppi á eldfjalli|Up on a volcano
+Kakó á svellinu|Cocoa at the ice rink
+Á aðventunni í bænum|In town at Advent
+Gleðileg jól|Merry Christmas
+Björt stofa með ljósum sófa og svörtum vegglampa|A bright living room with a light sofa and a black wall lamp
+Brosandi maður bendir á auglýsingaskilti á götuhorni í San Francisco|A smiling man points at a billboard on a street corner in San Francisco
+Eyja með skólatöskuna að skoða blómvendi|Eyja with her school bag, looking at bouquets
+Eyja og Hugi með medalíu eftir hlaupið|Eyja and Hugi with a medal after the race
+Eyja og Vakur drekka kakó á skautasvellinu undir ljósaseríum|Eyja and Vakur drinking cocoa at the ice rink under string lights
+Eyja skellihlæjandi og Vakur með skíðagleraugu á færibandinu upp brekkuna|Eyja laughing out loud and Vakur in ski goggles on the magic carpet up the slope
+Eyja við fullan vagn af graskerum|Eyja beside a cart full of pumpkins
+Fjölskyldan í þröngri götu með jólaskrauti í Stokkhólmi|The family in a narrow Stockholm street with Christmas decorations
+Hillur með bókum, skrifborð og stóll í nýju íbúðinni|Bookshelves, a desk and a chair in the new apartment
+Hugi drekkur kaffi við lítið borð í þröngri götu|Hugi drinking coffee at a small table in a narrow street
+Hugi og Júlía horfa á Högnu|Hugi and Júlía looking at Högna
+Hugi veifar á hlaupum í miðri borg|Hugi waving as he runs through the city
+Högna í bangsagalla, í fangi við skærgulan trefil|Högna in a teddy bear suit, held against a bright yellow scarf
+Högna í vagninum með gul haustlauf allt um kring|Högna in the pram with yellow autumn leaves all around
+Högnu lyft hátt upp undir gulum hlyni|Högna lifted high beneath a yellow maple
+Júlía brosir á sviði með innrammaða viðurkenningu|Júlía smiling on stage with a framed award
+Júlía horfir á Högnu nýfædda|Júlía looking at newborn Högna
+Júlía með Högnu nýfædda í fanginu|Júlía holding newborn Högna
+Júlía með Högnu í fanginu og appelsínugulan drykk í glasi|Júlía holding Högna and a glass with an orange drink
+Júlía með öll þrjú börnin í fanginu|Júlía with all three children in her arms
+Júlía, Vakur og Eyja á hellulagðri bryggju undir heiðbláum himni|Júlía, Vakur and Eyja on a paved quay under a clear blue sky
+Skælbrosandi í öldunum á ströndinni|Beaming in the waves at the beach
+Snævi þakin fjöll, gular sóleyjar og lúpína|Snow-capped mountains, yellow buttercups and lupins
+Sumarganga með barnavagninn|A summer walk with the pram
+Sólbað á dýnu úti í garði|Sunbathing on a mattress in the garden
+Sónarmynd á kaffihúsaborði með tveimur snúðum|An ultrasound picture on a café table with two buns
+Vakur blæs á kertin á afmæliskökunni í myrkri|Vakur blowing out the candles on his birthday cake in the dark
+Vakur borðar pítsu við rauðan vegg|Vakur eating pizza by a red wall
+Vakur brosir undir bleikum kvöldhimni|Vakur smiling under a pink evening sky
+Vakur kíkir yfir gamlan steinvegg|Vakur peeking over an old stone wall
+Vakur með bakpoka við sporvagn í Zürich|Vakur with a backpack by a tram in Zürich
+Vakur með snitsel og franskar á veitingastað í Zürich|Vakur with schnitzel and fries at a restaurant in Zürich
+Vakur með útbreiddan faðm fyrir framan súkkulaðisafn Lindt|Vakur with arms outstretched in front of the Lindt chocolate museum
+Vakur og Eyja brosandi við borð um borð í ferju|Vakur and Eyja smiling at a table on board a ferry
+Vakur og Eyja efst í snævi þakinni brekku með skóg í baksýn|Vakur and Eyja at the top of a snowy slope with forest behind them
+Vakur og Eyja hitta Högnu í fyrsta sinn|Vakur and Eyja meeting Högna for the first time
+Vakur og Eyja á skautum í snjókomu undir ljósaseríum|Vakur and Eyja skating in the snow under string lights
+Vakur og Hugi brosandi í blæjubíl undir heiðbláum himni|Vakur and Hugi smiling in a convertible under a clear blue sky
+Vakur sker pítsu á veitingastað úti á götu að kvöldi|Vakur cutting pizza at a street restaurant in the evening
+Vakur smakkar súkkulaði við stóran súkkulaðibrunn|Vakur tasting chocolate by a large chocolate fountain
+Vakur við höfnina í Palermo undir bleikum himni|Vakur by the harbour in Palermo under a pink sky
+Vakur við stýrið á seglbáti með kastala í baksýn|Vakur at the helm of a sailing boat with a castle behind
+Vakur á göngu í svörtum eldfjallajarðvegi|Vakur walking on black volcanic soil
+Vakur, Högna og Eyja brosa í myndavélina|Vakur, Högna and Eyja smiling at the camera
+Vinnufélagar borða saman við langborð við sjóinn|Colleagues eating together at a long table by the sea
+Vinnufélagar við hringborð á veitingastað|Colleagues around a table at a restaurant
+Vinnufélagar á göngu undir trjám í sólinni|Colleagues walking under trees in the sun
+Útsýni yfir Eyjafjörð út um stofuglugga|A view of Eyjafjörður through a living room window
+Eyja vaknar við afmælisköku í rúmið og blæs á kertið|Eyja wakes up to birthday cake in bed and blows out the candle
+Fjögur verða fimm|Four become five
+Flauta|Honk
+Fleiri myndir|More photos
+Fyrri mynd|Previous photo
+Fyrri myndir|Previous photos
+Næsta mynd|Next photo
+Hugi hleypur hjá, veifar og hlær, og krakkarnir fagna við brautina|Hugi runs past, waving and laughing, as the kids cheer by the course
+Hugi á göngu með barnavagninn undir grátvíði við vatnið|Hugi walking with the pram under a weeping willow by the water
+Högna nýfædd, sofandi undir mjúku teppi|Newborn Högna asleep under a soft blanket
+Kaflar|Chapters
+Kirsuberjatré í fullum blóma í Stokkhólmi|Cherry trees in full bloom in Stockholm
+Kyrrt vatn, trjágreinar og fólk á bryggju í sólinni|A calm lake, tree branches and people on a jetty in the sun
+Loka|Close
+Myndband af krökkunum á skíðum niður skógarbrekku í Säfsen|A video of the kids skiing down a forest slope in Säfsen
+Myndir|Photos
+Sopi af svaladrykk á bryggjunni, sprettur og svo stökk út í vatnið|A sip of a cool drink on the jetty, a sprint and then a jump into the lake`.split('\n').map(l=>l.split('|')));
+let en=false;const MON='janúar febrúar mars apríl maí júní júlí ágúst september október nóvember desember'.split(' ');
+const inEnglish=s=>{const k=s.replace(/\s+/g,' ').trim(),d=k.match(/^(\d+)\. (\S+)$/),m=d?MON.indexOf(d[2]):-1;if(m>=0)return d[1]+' '+EN.get(MON[m][0].toUpperCase()+MON[m].slice(1));if(k.startsWith('Opna mynd: '))return'Open photo: '+(EN.get(k.slice(11))??k.slice(11));return EN.get(k)??s},t=s=>en?inEnglish(s):s,t_=t,redo=[];
 
 // text pieces that move one by one
 const letters=(t,n)=>[...t].map((c,i)=>`<span style="--i:${i+n}">${c}</span>`).join('');
 $('#jol h1').innerHTML=letters('Gleðileg',0)+' <br>'+letters('jól',9);
-const ord=$('#ord');ord.innerHTML=ord.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
-const words=[...ord.children],names=$('.names');
-names.innerHTML=[['Hugi',"1em 'Mr Dafoe'",-5,0],['Julia',"1.12em Sacramento",-3,.06],['Vakur',"1.12em 'Reenie Beanie'",2,-.04],['Eyja',"1em 'Gochi Hand'",-4,.05],['Högna',"600 1em Caveat",3,-.02]].map(([n,f,r,y],i)=>`<span style="--i:${i};--f:${f},cursive;--r:${r}deg;--y:${y}em">${n}</span>`).join('');
+const ord=$('#ord'),split=s=>s.split(' ').map(w=>`<span>${w}</span>`).join(' ');ord.innerHTML=split(ord.textContent);
+let words=[...ord.children];const names=$('.names');
+names.innerHTML=[['Hugi',"1em 'Mr Dafoe'",-5,0],['Júlía',"1.12em Sacramento",-3,.06],['Vakur',"1.12em 'Reenie Beanie'",2,-.04],['Eyja',"1em 'Gochi Hand'",-4,.05],['Högna',"600 1em Caveat",3,-.02]].map(([n,f,r,y],i)=>`<span style="--i:${i};--f:${f},cursive;--r:${r}deg;--y:${y}em">${n}</span>`).join('');
+
+// every photo of the year, in the order it was taken: file;when;what. A photo without a caption has a description for screen readers in fourth place.
+// Each one is in photos (1350px wide), photos/s (thumbnail) and photos/m (900px wide AVIF for phones)
+const ALL=`bekkur;6. janúar;Fylgjast með börnunum skauta
+skautar;6. janúar;Á skautum undir ljósunum
+samloka;17. janúar;Hugi og Eyja fá sér smá ítalskt snarl
+sonar;20. janúar;Tveir snúðar og ein sónarmynd
+lestarstod;31. janúar;Fengum frábærar vinkonur í heimsókn frá Íslandi <3
+kvoldbretti;5. febrúar;Kvöld í brekkunni
+polaroid;13. febrúar;Vakur og Eyja færa fréttirnar
+skidasol;14. febrúar;Sól og skíði
+riddarfjordur;15. febrúar;Skautar í miðbænum
+brekka;Febrúar;Efst í brekkunni
+faeriband;Febrúar;Á færibandinu
+pylsur;23. febrúar;Pylsupása í Säfsen
+fridur;1. mars;Amma og afi komin í heimsókn
+veitingar;1. mars;Kjötbollur! Sænskt og gott.
+tcentralen;14. mars;Undir borginni
+langstokk;15. mars;Vakur að keppa í langstökki
+snudur;19. mars;Snúður í sólinni eftir skóla
+vidurkenning;26. mars;Júlía með viðurkenningu fyrir gæluverkefni ársins
+holl;30. mars;Fleiri frábærir gestir mættir til Stokkhólms.
+sodermalm;31. mars;Lóa í sól á Södermalm
+lest;31. mars;Í lestinni
+bryggja;Vor;Göngutúr við vatnið
+kirsuber;23. apríl;Kirsuberjatrén blómstruðu og bumban stækkaði
+afmaeli;25. apríl;Vakur á afmæli
+grona;25. apríl;Í Gröna lund í tilefni afmælis Vakurs
+kirsuber2;26. apríl;Amma komin aftur í heimsókn
+solgleraugu;26. apríl;Kaka með sólgleraugu
+lyfta;8. maí;Bumban alltaf að stækka
+skogarnesti;15. maí;Afmælisferð Huga, nesti á leiðinni
+sloppur;15. maí;Hugi afmælisbarn fékk hótellúxusferð í Skerjagarðinum, bongó!
+laug;15. maí;Við laugina
+bakpoki;20. maí;Vakur fór með skólanum í 10km göngu og gistingu í tjaldi í skóginum. Mikið fjör!
+raudhus;24. maí;Vorið og góða veðrið kom snemma
+sup;24. maí;Vakur á SUP bretti í hverfinu
+sf-ganga;Maí;San Francisco með Sana
+sf-gata;Maí;San Francisco með Sana
+sjor;Maí;Langborð við sjóinn
+hadegi;Maí;Hádegismatur með Sana
+marathon;30. maí;Hugi á fullri ferð
+mark;30. maí;Komið í mark
+lyfta2;2. júní;Bumban í lyftunni, aftur
+skolaslit;11. júní;Skólaslit í Lugnets Skola
+systkin;11. júní;Komin í sumarfrí! Stoltust í heimi af þessum meisturum.
+svaladrykkur;17. júní;Svaladrykkur í sólinni
+fjall;Sumar;Ísland
+batur;Sumar;Um borð í ferju
+gluggi;Sumar;Eyjafjörður út um gluggann
+dyna;Sumar;Sólbað í garðinum
+ibud;2026;Nýja íbúðin
+stofa;5. júlí;Stofan
+spegill;9. júlí;Tvö í spegli, þrjú í raun
+kaka33;12. júlí;Júlía 33 ára
+nizza;12. júlí;Afmælisdinner á 38v+5d
+vagga;23. júlí;Nýkomin í heiminn
+faeding;23. júlí;Velkomin í heiminn
+faeding2;23. júlí;Fyrsta teygjan
+hogna-faedd;23. júlí;Júlía og Högna
+foreldrar;23. júlí;Hugi, Júlía og Högna
+systkini-hogna;23. júlí;Vakur og Eyja hitta Högnu
+vakur-hogna;23. júlí;Stoltur stóri bróðir
+skal;23. júlí;Skál fyrir Högnu
+fyrstu-kynni;23. júlí;Fyrstu kynni
+kinn;;;Júlía og Högna, kinn við kinn
+hogna-nyfaedd;31. júlí;Högna nýfædd
+vatn;1. ágúst;Við vatnið
+polaroid2;3. ágúst;Í Lóu frænku fangi
+grill;4. ágúst;Fórum í smá frí með ömmu og afa
+hond;6. ágúst;Tveggja vikna
+systur;6. ágúst;Systur
+fang;6. ágúst;Þórhallur frændi kominn
+hallargardur;7. ágúst;Ís í hallargarðinum
+horn;8. ágúst;Södermalm rölt
+fadmur;11. ágúst;Öll í einum faðmi
+is;12. ágúst;Hugi og smá ís
+hogna-kaffi;Sumar;Júlía og Högna úti í sólinni
+vagn;Sumar;Sumarganga með vagninn
+eldhus;18. ágúst;Eyja komin með stundaskrá fyrir nýtt skólaár
+golfid;23. ágúst;Pabbi og Högna
+utsyni;28. ágúst;Viktor í heimsókn í Stokkhólmi
+orlofsganga;24. ágúst;Orlofsganga með vagninn
+skak;4. september;Skákmeistarar
+eyja-hogna;5. september;Eyja og Högna
+systur2;17. september;Systur í sófanum
+gardur;20. september;Cornershop með Örnu
+popp;24. september;Kósíkvöld
+grasker;3. október;Graskersuppskeran
+grasker2;3. október;Úr nógu að velja
+bakstur;6. október;Eyja bakar
+kanina;6. október;Kanína
+blom;7. október;Blóm á leið heim úr skólanum
+julia-heima;10. október;Júlía og Högna heima
+hofn;10. október;Göngutúr við höfnina
+fang2;14. október;Afi Hlynur kominn í heimsókn
+vollur;17. október;Á hliðarlínunni
+ganga;18. október;Frábær dagsferð til Värmdö
+gestur;18. október;Haustganga
+haust;18. október;Fyrsta haustið
+laufvagn;21. október;Laufin falla
+zurich;Október;Vakur í Zürich
+sukkuladihus;Október;Heimili súkkulaðsins
+sukkuladi;Október;Smakkað af brunninum
+snitsel;Október;Snitsel handa öllum
+palermo;26. október;Bleikur himinn í Palermo
+palermo2;26. október;Við höfnina í Palermo
+pitsa;26. október;Pítsa, auðvitað
+pitsa2;26. október;Og svo önnur pítsa
+blaeja;Október;Á blæjubíl
+oldur;Október;Beint út í öldurnar
+sigling;Október;Skipstjórinn
+bangsi;30. október;Bangsagallinn
+morgunkaffi;31. október;Morgunkaffi
+kikt;31. október;Hvað er hinum megin?
+eldfjall;1. nóvember;Uppi á eldfjalli
+kaffi;4. nóvember;Kaffi í haustsólinni
+bolti;7. nóvember;Vakur í boltanum
+bolti2;7. nóvember;Allt lagt í sölurnar
+maedgur;8. nóvember;Mæðgur
+hogna-nov;15. nóvember;Högna
+systur3;15. nóvember;Systraspjall
+kokur;Nóvember;Hugi og Eyja á uppáhaldskaffihúsinu
+svell;28. nóvember;Kakó á svellinu
+gamlastan;6. desember;Á aðventunni í bænum
+krakkar;Desember;Gleðileg jól`.split('\n').map(l=>l.split(';')),info=Object.fromEntries(ALL.map(a=>[a[0],a]));
+const ratio=n=>/^(faeding2?|foreldrar|kinn|systur[23]|vollur|ganga|palermo2|gamlastan|batur|hogna-faedd|krakkar)$/.test(n)?1.5:/^(holl|lest|snudur|skak|julia-heima|hofn)$/.test(n)?1.333:/^(hond|systur|fang2|palermo|pitsa|morgunkaffi|kikt|eldfjall|bolti2?|maedgur|hogna-nov)$/.test(n)?.667:.75;
+
+// strips: the screen stops and ordinary scrolling moves the photos sideways; dragging and sideways swipes work too.
+// With reduced motion they stay simple strips with arrows
+for(const r of $$('.rima')){
+ r.innerHTML=r.dataset.myndir.split(' ').map(n=>`<figure style="--a:${ratio(n)}"><button class="ph">${pic(n,`<img loading="lazy" draggable="false" src="photos/${n}.jpg" alt="${info[n][2]||info[n][3]}">`)}</button><figcaption><b>${info[n][1]}</b>${info[n][2]}</figcaption></figure>`).join('');
+ if(!still){const box=r.closest('.kafli'),pin=document.createElement('div');pin.className='pin';r.prepend(box.querySelector('.inng'));box.append(pin);pin.append(r);box.classList.add('lengja');delete box.dataset.flow;
+  const fit=()=>{r.far=Math.max(0,r.offsetWidth-innerWidth);r.hold=pin.offsetHeight*.1;box.style.height=`calc(100svh + ${r.far/1.35+r.hold*2}px)`};fit();new ResizeObserver(fit).observe(r);addEventListener('resize',fit);
+  let px=null,far=0,v=0;const move=d=>{const a=box.getBoundingClientRect().top+scrollY;scrollTo({top:clamp(scrollY+d,Math.min(a,scrollY),Math.max(a+r.far/1.35+r.hold*2,scrollY)),behavior:'instant'})};const pull=x=>{const d=(x-px)/1.35;px=x;far+=Math.abs(d);v=clamp(v*.6+d*.4,-40,40);if(far>6)pin.classList.add('dreg');move(-d)};
+  const drop=()=>{if(px===null)return;px=null;pin.classList.remove('dreg');const glide=()=>{if(px!==null||Math.abs(v)<.5)return;move(-v);v*=.94;requestAnimationFrame(glide)};if(far>6)glide()};
+  pin.onpointerdown=e=>{if(e.pointerType==='mouse'&&!e.button){px=e.clientX;far=v=0}};addEventListener('pointermove',e=>{if(px!==null&&e.pointerType==='mouse')pull(e.clientX)});addEventListener('pointerup',e=>{if(e.pointerType==='mouse')drop()});
+  let ty=0,side=0;pin.addEventListener('touchstart',e=>{px=e.touches[0].clientX;ty=e.touches[0].clientY;side=far=v=0},{passive:true});
+  pin.addEventListener('touchmove',e=>{if(px===null)return;const q=e.touches[0];if(!side){const a=Math.abs(q.clientX-px),b=Math.abs(q.clientY-ty);if(Math.max(a,b)<6)return;side=a>b?1:-1}if(side>0)pull(q.clientX)},{passive:true});
+  for(const n of ['touchend','touchcancel'])pin.addEventListener(n,()=>{side>0?drop():px=null});
+  pin.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy({top:e.deltaX,behavior:'instant'})}},{passive:false});
+  pin.addEventListener('click',e=>{if(far>6){e.stopPropagation();e.preventDefault()}far=0},true);
+  r.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const f=e.target.closest('figure');scrollTo({top:box.getBoundingClientRect().top+scrollY+r.hold+clamp(f.offsetLeft+f.offsetWidth/2-innerWidth/2,0,r.far)/1.35,behavior:'smooth'})});
+  continue}
+ const s=document.createElement('div');s.className='stjorn';s.innerHTML='<button aria-label="Fyrri myndir">←</button><button aria-label="Fleiri myndir">→</button><span></span>';r.after(s);
+ const [b,f,n]=s.children,kids=[...r.children],edge=()=>parseFloat(getComputedStyle(r).paddingLeft);
+ const say=()=>{const max=r.scrollWidth-r.clientWidth;s.hidden=max<8;b.disabled=r.scrollLeft<8;f.disabled=r.scrollLeft>max-8;const right=r.scrollLeft+r.clientWidth;let seen=0;for(const k of kids)if(k.offsetLeft-r.offsetLeft+k.offsetWidth*.6<right)seen++;n.textContent=`${seen} ${en?'of':'af'} ${kids.length}`};redo.push(()=>say());
+ const go=d=>{const x=r.scrollLeft+edge(),at=kids.map(k=>k.offsetLeft-r.offsetLeft),far=r.clientWidth*.7;const to=d>0?at.find(a=>a>x+far*.5)??at.at(-1):at.findLast(a=>a<x-far*.5)??0;r.scrollTo({left:to-edge(),behavior:still?'auto':'smooth'})};
+ b.onclick=()=>go(-1);f.onclick=()=>go(1);r.addEventListener('scroll',say,{passive:true});new ResizeObserver(say).observe(r);
+ let px=null,far=0,v=0;
+ r.onpointerdown=e=>{if(e.pointerType==='mouse'&&!e.button){px=e.clientX;far=v=0}};
+ addEventListener('pointermove',e=>{if(px===null)return;const d=e.clientX-px;px=e.clientX;far+=Math.abs(d);v=d;if(far>6)r.classList.add('dreg');r.scrollLeft-=d});
+ addEventListener('pointerup',()=>{if(px===null)return;px=null;const glide=()=>{if(px!==null)return;r.scrollLeft-=v;v*=.93;Math.abs(v)>.6&&!still?requestAnimationFrame(glide):r.classList.remove('dreg')};far>6?glide():r.classList.remove('dreg')});
+ r.addEventListener('click',e=>{if(far>6){e.stopPropagation();e.preventDefault()}far=0},true)}
 
 // scroll progress, eased, handed to CSS as --p
-const stages=$$('.stage').map(el=>({el,flow:'flow'in el.dataset,p:-1,to:0,top:0,h:1}));
+const stages=$$('.stage').map(el=>({el,flow:'flow'in el.dataset,p:-1,q:0,to:0,rima:el.querySelector('.lengja .rima'),top:0,h:1}));
 let vh=innerHeight,snowAt=0,leafTo=0,leafNow=0,snowTo=1,snowNow=1,wind=0,burst=0,cur=null;
 const measure=()=>{vh=innerHeight;for(const s of stages){const r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height}};
 new ResizeObserver(measure).observe(document.body);addEventListener('resize',measure);
 const chapters=stages.filter(s=>s.el.dataset.name),dock=$('#dock'),label=dock.querySelector('b');
-chapters.forEach(s=>{const b=document.createElement('button');b.ariaLabel=s.el.dataset.name;b.title=s.el.dataset.name;b.onclick=()=>scrollTo({top:s.top+(s.flow?0:(s.h-vh)*(s.el.id==='hogna'?.02:.35)),behavior:still?'auto':'smooth'});dock.append(b);s.b=b});
+chapters.forEach(s=>{const b=document.createElement('button');b.ariaLabel=s.el.dataset.name;b.title=s.el.dataset.name;b.onclick=()=>{const top=s.top+(s.flow||s.rima?0:(s.h-vh)*(s.el.id==='hogna'?.02:.35));if(Math.abs(top-scrollY)<vh*3||still||!document.startViewTransition)return scrollTo({top,behavior:still?'auto':'smooth'});document.startViewTransition(()=>{scrollTo({top,behavior:'instant'});return new Promise(r=>setTimeout(r,90))})};dock.append(b);s.b=b});
 let last=0,step60=1;
 const frame=t=>{
- const dt=Math.min(100,t-last||16);last=t;step60=Math.min(3,dt/16.7);const k=1-Math.exp(-dt/115);
+ const dt=Math.min(100,t-last||16);last=t;step60=Math.min(3,dt/16.7);const k=1-Math.exp(-dt/75);
  const y=scrollY,mid=y+vh*.5;let now=stages[0],ch=null;
  for(const s of stages){
   if(s.top<=mid)now=s;
   if(s.b&&s.top<=mid)ch=s;
   s.to=still?+s.el.dataset.rest:s.flow?clamp((y+vh-s.top)/(s.h+vh)):clamp((y-s.top)/Math.max(1,s.h-vh));
-  if(s.p<0||Math.abs(s.to-s.p)>.0004){const near=y+vh*2>s.top&&y-vh<s.top+s.h;s.p=s.p<0||!near?s.to:s.p+(s.to-s.p)*k;s.el.style.setProperty('--p',s.p.toFixed(4));if(s.el.id==='kvedja')light(s.p);if(s.el.id==='italia')scrollSun(s.p);if(s.el.id==='heima'&&!touched&&s.p>.46){touched=true;lights(true)}if(s.el.id==='gestir'&&!rung&&s.p>.3){rung=true;door(true)}}
+  const near=y+vh*2>s.top&&y-vh<s.top+s.h;if(near!==s.near){s.near=near;s.el.classList.toggle('naer',near);if(near&&(s.rima||s.el.id==='italia'))for(const i of s.el.querySelectorAll('img'))i.loading='eager'}
+  if(s.p<0||Math.abs(s.to-s.p)*s.h>.05||Math.abs(s.to-s.q)*s.h>.05){if(s.p<0||!near)s.p=s.q=s.to;else{s.q+=(s.to-s.q)*k;s.p+=(s.q-s.p)*k}if(s.rima){const r=s.rima;r.style.transform=`translate3d(${-clamp((s.p*(r.far/1.35+r.hold*2)-r.hold)*1.35,0,r.far).toFixed(2)}px,0,0)`}else s.el.style.setProperty('--p',s.p.toFixed(6));if(s.el.id==='kvedja')light(s.p);if(s.el.id==='italia')scrollSun(s.p);if(s.el.id==='heima'&&!touched&&s.p>.46){touched=true;lights(true)}}
  }
  if(now!==cur){cur=now;const d=now.el.dataset;document.body.style.backgroundColor=d.bg;document.body.style.color=d.ink||'#4d0b14';snowTo=+d.snow;leafTo=+(d.leaves||0)}
  dock.classList.toggle('off',!ch);
- if(ch&&label.textContent!==ch.el.dataset.name){label.textContent=ch.el.dataset.name;for(const c of chapters){c.b.classList.toggle('on',c.top<=ch.top);c.b.ariaCurrent=c===ch}}
- flakes();piles();requestAnimationFrame(frame)};
+ $('#mal').classList.toggle('off',now!==stages[0]&&now!==stages[1]&&now!==stages.at(-1));
+ if(ch&&label.textContent!==t_(ch.el.dataset.name)){label.textContent=t_(ch.el.dataset.name);for(const c of chapters){c.b.classList.toggle('on',c.top<=ch.top);c.b.ariaCurrent=c===ch}}
+ flakes();for(const l of copies){const on=!still&&!blank&&y<l.s.top+l.s.h&&y+vh>l.s.top;if(!on&&l.blank)continue;l.x.clearRect(0,0,W*2,H*2);if(on)l.x.drawImage(c,0,0);l.blank=!on}if(y+vh*1.5>stages.at(-1).top)piles();requestAnimationFrame(frame)};
 const light=p=>{const n=p*1.45*words.length+3;words.forEach((w,i)=>w.classList.toggle('dim',i>n));names.classList.toggle('off',p<.62)};
 
 // snow that leans away from the pointer
-const c=$('#snow'),x=c.getContext('2d');let W,H,mx=-999,my=-999,lx=0;
-const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+const c=$('#snow'),x=c.getContext('2d'),copies=$$('.fjuk').map(o=>({o,x:o.getContext('2d'),s:stages.find(s=>s.el.contains(o)),blank:true}));let W,H,mx=-999,my=-999,lx=0;
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const o of [c,...copies.map(l=>l.o)]){o.width=W*d;o.height=H*d}x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
 const N=Math.min(190,innerWidth/6+60|0),F=Array.from({length:N},(_,i)=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,vx:0,vy:0,k:i/N,a:Math.random()*7}});
 addEventListener('pointermove',e=>{wind=clamp(wind+(e.clientX-lx)*.004,-3,3);lx=mx=e.clientX;my=e.clientY;if(e.pointerType==='mouse'&&scrollY<vh*2)$('#jol').style.setProperty('--mx',(e.clientX/W*2-1).toFixed(3))},{passive:true});
 let blank=false;
@@ -403,50 +1090,62 @@ const flakes=()=>{
 const K={a:['#e8794f','#2f8fd0','#2b7cc7','#c8457a','#101a44'],b:['#ffd9a0','#a8d8ef','#ffdf9c','#ffb35c','#3b3b78'],sun:['#fff0c2','#fffbe0','#fff3b8','#ff7a3d','#ff5a3d'],h1:['#d9a07c','#9fbf86','#b9bd6e','#b8707a','#3c4377'],h2:['#c98f5c','#8fb05a','#c7a94c','#a95a55','#2d3466'],h3:['#a8733f','#6f9644','#b38a34','#7f3d46','#202752'],h4:['#3f4a2f','#2f5a34','#4a5a2a','#3f2338','#10163a'],w:['#f7d9b5','#fff2dc','#ffe8b8','#f3a878','#5a5f92'],roof:['#b9583a','#c9623d','#c55a30','#8f3540','#2a2f5c'],road:['#efcfa0','#f3e6c4','#f1d696','#d98f74','#4a5088'],lamp:['#5b3a2c','#4c5a63','#5a4a35','#ffd27a','#ffd97a']};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),it=$('#italia .pin'),sol=$('#sol'),stars=$('#stjornur');
 stars.innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${(i*61.8)%100}%" cy="${(i*37.7)%58}%" r="${.8+i%3*.6}" fill="#fff"/>`).join('');
-const sun=t=>{const u=t*4,i=Math.min(3,u|0),f=u-i;for(const k in K){const A=rgb(K[k][i]),B=rgb(K[k][i+1]);it.style.setProperty('--'+k,`rgb(${A.map((v,j)=>Math.round(v+(B[j]-v)*f))})`)}
- sol.style.left=8+t*84+'%';sol.style.top=74-Math.sin(clamp(t*1.12)*Math.PI)*50+(t>.88?(t-.88)*150:0)+'%';stars.style.opacity=clamp((t-.74)*4.5)};
-const scrollSun=p=>sun(.04+p*.96);sun(.04);
-const track=$('.track'),drive=$('#italia'),bill=$('#bill');
-const lay=()=>drive.style.setProperty('--w',Math.max(0,track.offsetWidth-innerWidth)+'px');new ResizeObserver(lay).observe(track);addEventListener('resize',lay);
+const sun=t=>{const u=t*4,i=Math.min(3,u|0),f=u-i;for(const k in K){const A=rgb(K[k][i]),B=rgb(K[k][i+1]);it.style.setProperty('--'+k,`rgb(${A.map((v,j)=>Math.round(v+(B[j]-v)*f))})`)}};
+const place2=t=>{sol.style.left=8+t*84+'%';sol.style.top=74-Math.sin(clamp(t*1.12)*Math.PI)*50+(t>.88?(t-.88)*150:0)+'%';stars.style.opacity=clamp((t-.74)*4.5)};
+let shade=-1,loop=0;const scrollSun=p=>{const t=.04+p*.96,s=Math.round(t*240)/240;place2(t);if(s!==shade){shade=s;sun(s)}const w=loop||1e9,go=clamp((p-.05)/.9)*parseFloat(drive.style.getPropertyValue('--w')||0)*.8;nearLand.style.transform=`translate3d(${-(go%w)}px,0,0)`};
+const track=$('.track'),drive=$('#italia'),bill=$('#bill'),nearLand=$('.near');sun(.04);place2(.04);
+const lay=()=>{drive.style.setProperty('--w',Math.max(0,track.offsetWidth-innerWidth)+'px');loop=nearLand.getBoundingClientRect().height*2.88};new ResizeObserver(lay).observe(track);addEventListener('resize',lay);
 let toot;bill.onclick=()=>{bill.classList.remove('tut');void bill.offsetWidth;bill.classList.add('tut');clearTimeout(toot);toot=setTimeout(()=>bill.classList.remove('tut'),1100)};
 track.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible')||still)return;const f=e.target.closest('figure'),x=f.offsetLeft+f.offsetWidth/2-innerWidth/2,s=stages.find(s=>s.el===drive);scrollTo({top:s.top+(s.h-vh)*(.05+.9*clamp(x/(track.offsetWidth-innerWidth)))})});
 
 // the light switch: comes on by itself once, then it is the visitor's
 const home=$('#heima'),rofi=$('.rofi');let touched=false;
-const lights=on=>{home.classList.toggle('on',on);home.dataset.bg=on?'#f4dcb4':'#141a42';home.dataset.ink=on?'#3a1a10':'#ffffff';rofi.ariaPressed=on;rofi.lastChild.textContent=on?'Slökkva':'Kveikja';if(cur?.el===home)cur=null};
+const lights=on=>{home.classList.toggle('on',on);home.dataset.bg=on?'#f4dcb4':'#141a42';home.dataset.ink=on?'#3a1a10':'#ffffff';rofi.ariaPressed=on;rofi.lastChild.textContent=t(on?'Slökkva':'Kveikja');if(cur?.el===home)cur=null};
+redo.push(()=>rofi.lastChild.textContent=t(home.classList.contains('on')?'Slökkva':'Kveikja'));
 rofi.onclick=()=>{touched=true;lights(!home.classList.contains('on'))};
 
-// the front door: opens by itself once, the bell works any time
-const gestir=$('#gestir'),bell=$('.bjalla'),leafDoor=$('.hurd');let rung=false,ac,dingT;
-$('#krans').innerHTML=Array.from({length:46},(_,i)=>{const a=i/46*6.283,q=28+(i*7%5-2)*2.2;return `<ellipse cx="${(100+Math.cos(a)*q).toFixed(1)}" cy="${(82+Math.sin(a)*q).toFixed(1)}" rx="10" ry="4" transform="rotate(${(a*57.3+50+i*31%60).toFixed(0)} ${(100+Math.cos(a)*q).toFixed(1)} ${(82+Math.sin(a)*q).toFixed(1)})" fill="${['#1f6b45','#2f8a57','#17543a'][i%3]}"/>`}).join('')+[20,80,150,205,262,325].map(d=>`<circle cx="${(100+Math.cos(d/57.3)*28).toFixed(1)}" cy="${(82+Math.sin(d/57.3)*28).toFixed(1)}" r="4" fill="#ffd9d2"/>`).join('');
-const door=on=>{gestir.classList.toggle('opin',on);leafDoor.ariaLabel=on?'Loka dyrunum':'Opna dyrnar'};
-const tone=(f,t)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+1.3);o.start(t);o.stop(t+1.4)};
-bell.onclick=()=>{rung=true;door(!gestir.classList.contains('opin'));bell.classList.remove('ding');void bell.offsetWidth;bell.classList.add('ding');bell.lastChild.textContent='Ding dong!';clearTimeout(dingT);dingT=setTimeout(()=>bell.lastChild.textContent='Hringja bjöllunni',1600);
- try{ac??=new AudioContext();ac.resume();tone(659,ac.currentTime+.02);tone(523,ac.currentTime+.48)}catch{}};
-leafDoor.onclick=()=>{rung=true;door(!gestir.classList.contains('opin'))};
+// the video plays silently while it is on screen; sound is the visitor's choice.
+// On phones nothing is fetched until the first tap on a play button, which starts the films for the whole card
+let films=still||!matchMedia(PHONE).matches;const waiting=[];
+for(const f of $$('.film')){const v=f.querySelector('video'),b=f.parentElement.querySelector('.hljod'),cut=f.dataset.film+('breitt'in f.dataset&&matchMedia('(min-aspect-ratio:1/1)').matches?'-breitt':''),say=()=>{b.ariaPressed=!v.muted;b.textContent=t(v.muted?'Kveikja á hljóði':'Slökkva á hljóði')};if(b)redo.push(say);
+ v.poster=`photos/${cut}-mynd.jpg`;v.src=`photos/${cut}.mp4`;
+ if(b)b.onclick=()=>{v.muted=!v.muted;if(v.paused||still)v.play().catch(()=>{});say()};
+ let near=false,seen=false;const run=()=>{if(!films)return;if(near)v.preload='auto';if(!seen)v.pause();else if(!still)v.play().catch(()=>{})};
+ new IntersectionObserver(([e])=>{near=e.isIntersecting;run()},{rootMargin:'100% 0px'}).observe(v);
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()},{threshold:.25}).observe(v);
+ if(!films){const box=f.closest('.pin,.hlaup'),s=document.createElement('button');s.className='spila';s.innerHTML='<span>Spila myndbönd</span>';box.classList.add('kyrr');box.append(s);waiting.push(()=>{s.remove();box.classList.remove('kyrr');run()});s.onclick=()=>{films=true;waiting.splice(0).forEach(go=>go())}}}
+
+// pictures arrive softly, one after another
+if(!still){const seen=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){const b=e.target,i=b.querySelector('img');seen.unobserve(b);b.style.setProperty('--bid',n++*90+'ms');const show=()=>b.classList.remove('bid');i.decode().then(show,show)}},{rootMargin:'0px 0px -6% 0px'});
+ for(const b of $$('.col .ph,.rima .ph,.duo .ph')){b.classList.add('bid');seen.observe(b)}}
+// and are fetched and decoded well before they are needed
+const early=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){early.unobserve(e.target);e.target.loading='eager'}},{rootMargin:'250% 60% 250% 60%'});$$('main img,.stage img').forEach(i=>{i.decoding='async';early.observe(i)});
 
 // tilt under the pointer
 for(const t of $$('.tilt'))t.onpointermove=e=>{if(e.pointerType==='touch'||still)return;const r=t.getBoundingClientRect(),b=t.firstElementChild.style;b.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');b.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')},t.onpointerleave=()=>t.firstElementChild.removeAttribute('style');
 
 // viewer
-const shots=$$('.ph img,.see img').map(i=>[i.getAttribute('src'),i.alt]);shots.unshift(['photos/krakkar.jpg',$('#jol img').alt],['photos/brekka.jpg',$('#skogur img').alt],['photos/haust.jpg',$('#haust img').alt]);
+const shots=ALL.map(([n,d,s,alt])=>[`photos/${n}.jpg`,s,d,n,s||alt]);
 const dlg=$('#syna'),rail=$('#rail');
-const open=src=>{if(!rail.children.length)rail.innerHTML=shots.map(([s,a])=>`<figure><img loading="lazy" src="${s}" alt="${a}"><figcaption>${a}</figcaption></figure>`).join('');dlg.showModal();document.documentElement.style.overflow='hidden';rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth};
+const film=$('#filma');let at=-1;
+const mark=()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth),first=at<0;if(i===at||!film.children[i])return;film.children[at]?.classList.remove('on');at=i;const b=film.children[i];b.classList.add('on');film.scrollTo({left:b.offsetLeft+b.offsetWidth/2-film.clientWidth/2,behavior:still||first?'auto':'smooth'})};
+rail.onscroll=mark;
+const open=src=>{if(!rail.children.length){rail.innerHTML=shots.map(([s,a,d,n,alt])=>`<figure>${pic(n,`<img loading="lazy" src="${s}" alt="${alt}">`)}<figcaption><b>${d}</b>${a}</figcaption></figure>`).join('');shots.forEach(([,,,n,a],i)=>{const b=document.createElement('button');b.ariaLabel=a;b.style.aspectRatio=ratio(n);b.innerHTML=`<img loading="lazy" src="photos/s/${n}.jpg" alt="">`;b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth});film.append(b)});if(en)requestAnimationFrame(swap)}dlg.showModal();document.documentElement.style.overflow='hidden';at=-1;rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth;mark()};
 const step=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:still?'auto':'smooth'});
 $('#loka').onclick=()=>dlg.close();$('#fyrri').onclick=()=>step(-1);$('#naesta').onclick=()=>step(1);dlg.onclose=()=>document.documentElement.style.overflow='';
 dlg.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};
 for(const b of $$('.ph,.see'))b.onclick=()=>{const i=b.querySelector('img');morph(i,()=>open(i.getAttribute('src')))};
-const morph=(img,go)=>{if(!document.startViewTransition||still)return go();img.style.viewTransitionName='mynd';document.startViewTransition(()=>{img.style.viewTransitionName='';go();const f=rail.children[Math.round(rail.scrollLeft/rail.clientWidth)]?.firstElementChild;if(f){f.style.viewTransitionName='mynd';setTimeout(()=>f.style.viewTransitionName='',700)}})};
+const morph=(img,go)=>{if(!document.startViewTransition||still)return go();img.style.viewTransitionName='mynd';document.startViewTransition(()=>{img.style.viewTransitionName='';go();const f=rail.children[Math.round(rail.scrollLeft/rail.clientWidth)]?.querySelector('img');if(f){f.style.viewTransitionName='mynd';setTimeout(()=>f.style.viewTransitionName='',700)}})};
 
 // the pile: drag, throw, shake
 const pile=$('#pile');
-const P=shots.filter(s=>!/hogna-faedd|batur|sf-ganga|sjor|hadegi|fjall|ibud|dyna|popp|gestur|kaffi\.|snitsel/.test(s[0])).map(([s,a],i,all)=>{const el=document.createElement('button');el.ariaLabel='Opna mynd: '+a;el.innerHTML=`<img loading="lazy" src="${s}" alt="" draggable="false">`;pile.append(el);
+const P='krakkar skautar sonar pylsur langstokk kirsuber solgleraugu sup marathon systkin systkini-hogna fadmur is skak grasker2 kanina haust laufvagn blaeja bolti2 svell gamlastan'.split(' ').map(n=>[`photos/${n}.jpg`,info[n][2],n]).map(([s,a,n],i)=>{const el=document.createElement('button');el.ariaLabel='Opna mynd: '+a;el.innerHTML=pic(n,`<img loading="lazy" src="${s}" alt="" draggable="false">`);pile.append(el);
  const o={el,x:0,y:0,r:(i*47%30)-15,vx:0,vy:0,vr:0,hx:((i*.618)%1-.5)*1.7,hy:((i*.381+.2)%1-.5)*.62,z:i};
  let sx,sy,moved;
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=0;o.hold=true;el.style.zIndex=++top};
  el.onpointermove=e=>{if(!o.hold)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=e.clientX;sy=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);o.x+=dx;o.y+=dy;o.vx=dx;o.vy=dy;o.vr=dx*.12;o.free=true};
  el.onpointerup=el.onpointercancel=()=>o.hold=false;
- el.onclick=()=>{if(!(moved>8))morph(el.firstChild,()=>open(s))};return o});
+ el.onclick=()=>{if(!(moved>8))morph(el.querySelector('img'),()=>open(s))};return o});
 let top=50,spread=0;
 const place=()=>{const w=Math.min(pile.clientWidth,1300)/2-70,h=pile.clientHeight/2;for(const o of P)if(!o.free){o.x=o.hx*w;o.y=o.hy*h}};
 new ResizeObserver(place).observe(pile);
@@ -454,6 +1153,17 @@ const piles=()=>{const r=pile.getBoundingClientRect();if(r.top>vh||r.bottom<0)re
  for(const o of P){if(!o.hold){o.x+=o.vx*step60;o.y+=o.vy*step60;o.r+=o.vr*step60;o.vx*=.94;o.vy*=.94;o.vr*=.93;if(Math.abs(o.x)>w){o.x=Math.sign(o.x)*w;o.vx*=-.6}if(Math.abs(o.y)>h){o.y=Math.sign(o.y)*h;o.vy*=-.6}}
   const k=o.free?1:spread;o.el.style.transform=`translate3d(${(o.x*k).toFixed(1)}px,${(o.y*k).toFixed(1)}px,0) rotate(${o.r.toFixed(2)}deg)`}};
 $('#hrista').onclick=()=>{if(!still)burst=2.6;spread=1;for(const o of P){o.free=true;o.vx=(Math.random()-.5)*56;o.vy=(Math.random()-.5)*42;o.vr=(Math.random()-.5)*9;o.el.style.zIndex=Math.random()*40|0}};
+
+// language: swap every text and description in place, and put the Icelandic back exactly as it was
+const was=new Map(),mal=$('#mal'),title=document.title,h1=$('#jol h1');let ordIs,h1Is;
+const swap=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(!n.data.trim()||was.has(n)||n.parentElement.closest('script,style,#mal,#ord,#jol h1,.names'))continue;const e=inEnglish(n.data);if(e!==n.data){was.set(n,[n.data,e]);n.data=e}}
+ for(const el of $$('[alt],[aria-label],[title]'))for(const a of ['alt','aria-label','title']){const v=el.getAttribute(a);if(!v||was.get(el)?.[a])continue;const e=inEnglish(v);if(e!==v){was.set(el,{...was.get(el),[a]:v});el.setAttribute(a,e)}}};
+const speak=on=>{if(on===en)return;en=on;document.documentElement.lang=on?'en':'is';document.title=t(title);
+ if(on){ordIs=ord.innerHTML;h1Is=h1.innerHTML;ord.innerHTML=split(t(ord.textContent));h1.innerHTML=letters('Merry',0)+' <br>'+letters('Christmas',6);swap()}
+ else{for(const[n,v]of was)if(n.nodeType===3){if(n.data===v[1])n.data=v[0]}else for(const a in v)n.setAttribute(a,v[a]);was.clear();ord.innerHTML=ordIs;h1.innerHTML=h1Is}
+ words=[...ord.children];light(stages[1].p);for(const f of redo)f();mal.textContent=on?'Á íslensku':'In English';mal.lang=on?'is':'en'};
+mal.onclick=()=>{speak(!en);const u=new URL(location);en?u.searchParams.set('en',''):u.searchParams.delete('en');history.replaceState(null,'',u.href.replace('en=','en'))};
+if(new URLSearchParams(location.search).has('en'))speak(true);
 
 measure();place();requestAnimationFrame(frame);
 }</script>

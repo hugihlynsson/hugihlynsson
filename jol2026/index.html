@@ -1082,7 +1082,7 @@ const GESTABOK='https://script.google.com/macros/s/AKfycbyrafDptOncX546Q7e4CmbHA
 if(GESTABOK){const box=$('#gestabok'),form=box.querySelector('form'),list=box.querySelector('ul'),status=box.querySelector('[role=status]'),send=form.querySelector('button');let msg='';
  const say=s=>status.textContent=t(msg=s),note=({nafn,kvedja})=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=nafn;li.append(kvedja,b);return li};redo.push(()=>say(msg));box.hidden=false;
  fetch(GESTABOK).then(r=>r.json()).then(all=>list.append(...all.map(note))).catch(()=>{});
- form.onsubmit=async e=>{e.preventDefault();if(send.disabled)return;send.disabled=true;say('Sendi…');const mine=Object.fromEntries(new FormData(form));
+ form.onsubmit=async e=>{e.preventDefault();if(send.disabled)return;for(const i of[form.nafn,form.kvedja])i.value=i.value.trim();if(!form.reportValidity())return;send.disabled=true;say('Sendi…');const mine=Object.fromEntries(new FormData(form));
   try{const r=await(await fetch(GESTABOK,{method:'POST',body:JSON.stringify(mine)})).json();if(!r.ok)throw 0;if(!r.falin){list.prepend(note(mine));list.scrollTop=0}form.reset();say('Takk fyrir kveðjuna!')}
   catch{say('Ekki tókst að senda kveðjuna. Prófaðu aftur eftir smástund.')}send.disabled=false}}
 else $('#gestabok').remove();

@@ -255,9 +255,9 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
 /* the language button shows at the beginning and the end */
 #mal{position:fixed;z-index:9;left:14px;top:14px;min-height:44px;padding:0 18px;border-radius:99px;background:#22070bd9;color:#fff;font-weight:700;font-size:16px;transition:opacity .4s,visibility .4s}#mal.off{opacity:0;visibility:hidden}
 :lang(en) #jol h1{font-size:13.8vw}
-@media(max-width:700px){:lang(en) #jol h1{font-size:21vw}:lang(en) #haust h2{font-size:28vw}}
+@media(max-width:700px){:lang(en) #jol h1{font-size:21vw}:lang(en) #haust h2{font-size:28vw}:lang(en) #sopi h2{font-size:14vw}}
 @media(min-aspect-ratio:1/1){#haust .world{transform:translate3d(-50%,calc(var(--p)*var(--pan) - (1 - var(--p))*17svh),0)}}
-@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.stage{height:auto!important}#snow,.fjuk{display:none}.track{transform:none;width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.stage,#vetur .halda{height:auto!important}#snow,.fjuk{display:none}.track{transform:none;width:100%;overflow-x:auto}}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -516,7 +516,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
   <figure style="--t:13svh;--r:2deg"><figcaption>Beint út í öldurnar</figcaption><button class="ph t34"><img src="photos/oldur.jpg" loading="lazy" alt="Skælbrosandi í öldunum á ströndinni"></button></figure>
   <figure style="--t:8svh;--r:-1.5deg"><figcaption>Skipstjórinn</figcaption><button class="ph t34"><img src="photos/sigling.jpg" loading="lazy" alt="Vakur við stýrið á seglbáti með kastala í baksýn"></button></figure>
   <figure style="--t:13svh;--r:1.5deg"><figcaption>Morgunkaffi</figcaption><button class="ph t34"><img src="photos/morgunkaffi.jpg" loading="lazy" alt="Hugi drekkur kaffi við lítið borð í þröngri götu"></button></figure>
-  <figure style="--t:7svh;--r:-1deg"><figcaption>Hvað er hinumegin?</figcaption><button class="ph t34"><img src="photos/kikt.jpg" loading="lazy" alt="Vakur kíkir yfir gamlan steinvegg"></button></figure>
+  <figure style="--t:7svh;--r:-1deg"><figcaption>Hvað er hinum megin?</figcaption><button class="ph t34"><img src="photos/kikt.jpg" loading="lazy" alt="Vakur kíkir yfir gamlan steinvegg"></button></figure>
   <figure style="--t:12svh;--r:2deg"><figcaption>Uppi á Etnu</figcaption><button class="ph t34"><img src="photos/eldfjall.jpg" loading="lazy" alt="Vakur á göngu í svörtum eldfjallajarðvegi"></button></figure>
   <div class="txt"><h2>Svo frábær<br>ferð</h2><p>Og svo aftur heim til Stokkhólms.</p></div>
  </div>
@@ -622,7 +622,7 @@ Lóa í sól á Södermalm|Lóa in the sun on Södermalm
 Smá stopp á Íslandi fyrir SVEF|A quick stop in Iceland for SVEF
 Gröna lund, kirsuberjatré og kaka með sólgleraugu|Gröna Lund, cherry trees and a cake in sunglasses
 Kirsuberjatrén blómstruðu og bumban stækkaði|The cherry trees bloomed and the bump grew
-Í Gröna lund í tilefni afmæli Vakurs|At Gröna Lund for Vakur's birthday
+Í Gröna lund í tilefni afmælis Vakurs|At Gröna Lund for Vakur's birthday
 Amma komin aftur í heimsókn|Grandma back for another visit
 Kaka með sólgleraugu|A cake in sunglasses
 Húrra, Vakur!|Hooray, Vakur!
@@ -719,7 +719,6 @@ Svo áfram á blæjubíl|Then onwards in a convertible
 Beint út í öldurnar|Straight into the waves
 Skipstjórinn|The captain
 Morgunkaffi|Morning coffee
-Hvað er hinumegin?|What's on the other side?
 Hvað er hinum megin?|What's on the other side?
 Uppi á Etnu|Up on Etna
 Svo frábær|What a great
@@ -771,6 +770,7 @@ Stofan|The living room
 33 ára|33 years old
 Velkomin í heiminn|Welcome to the world
 Julia og Högna|Julia and Högna
+Julia og Högna, kinn við kinn|Julia and Högna, cheek to cheek
 Hugi, Julia og Högna|Hugi, Julia and Högna
 Vakur og Eyja hitta Högnu|Vakur and Eyja meet Högna
 Högna nýfædd|Högna, newborn
@@ -868,7 +868,7 @@ const ord=$('#ord'),split=s=>s.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 let words=[...ord.children];const names=$('.names');
 names.innerHTML=[['Hugi',"1em 'Mr Dafoe'",-5,0],['Julia',"1.12em Sacramento",-3,.06],['Vakur',"1.12em 'Reenie Beanie'",2,-.04],['Eyja',"1em 'Gochi Hand'",-4,.05],['Högna',"600 1em Caveat",3,-.02]].map(([n,f,r,y],i)=>`<span style="--i:${i};--f:${f},cursive;--r:${r}deg;--y:${y}em">${n}</span>`).join('');
 
-// every photo of the year, in the order it was taken: file;when;what
+// every photo of the year, in the order it was taken: file;when;what. A photo without a caption has a description for screen readers in fourth place
 const ALL=`bekkur;6. janúar;Fylgjast með börnunum skauta
 skautar;6. janúar;Á skautum undir ljósunum
 samloka;17. janúar;Hugi og Eyja fá sér smá ítalskt snarl
@@ -893,7 +893,7 @@ lest;31. mars;Í lestinni
 bryggja;Vor;Göngutúr við vatnið
 kirsuber;23. apríl;Kirsuberjatrén blómstruðu og bumban stækkaði
 afmaeli;25. apríl;Vakur á afmæli
-grona;25. apríl;Í Gröna lund í tilefni afmæli Vakurs
+grona;25. apríl;Í Gröna lund í tilefni afmælis Vakurs
 kirsuber2;26. apríl;Amma komin aftur í heimsókn
 solgleraugu;26. apríl;Kaka með sólgleraugu
 lyfta;8. maí;Bumban alltaf að stækka
@@ -931,7 +931,7 @@ systkini-hogna;23. júlí;Vakur og Eyja hitta Högnu
 vakur-hogna;23. júlí;Stoltur stóri bróðir
 skal;23. júlí;Skál fyrir Högnu
 fyrstu-kynni;23. júlí;Fyrstu kynni
-kinn;;
+kinn;;;Julia og Högna, kinn við kinn
 hogna-nyfaedd;31. júlí;Högna nýfædd
 vatn;1. ágúst;Við vatnið
 polaroid2;3. ágúst;Í Lóu frænku fangi
@@ -997,9 +997,9 @@ const ratio=n=>/^(faeding2?|foreldrar|kinn|systur[23]|vollur|ganga|palermo2|gaml
 // strips: the screen stops and ordinary scrolling moves the photos sideways; dragging and sideways swipes work too.
 // With reduced motion they stay simple strips with arrows
 for(const r of $$('.rima')){
- r.innerHTML=r.dataset.myndir.split(' ').map(n=>`<figure style="--a:${ratio(n)}"><button class="ph"><img loading="lazy" draggable="false" src="photos/${n}.jpg" alt="${info[n][2]}"></button><figcaption><b>${info[n][1]}</b>${info[n][2]}</figcaption></figure>`).join('');
+ r.innerHTML=r.dataset.myndir.split(' ').map(n=>`<figure style="--a:${ratio(n)}"><button class="ph"><img loading="lazy" draggable="false" src="photos/${n}.jpg" alt="${info[n][2]||info[n][3]}"></button><figcaption><b>${info[n][1]}</b>${info[n][2]}</figcaption></figure>`).join('');
  if(!still){const box=r.closest('.kafli'),pin=document.createElement('div');pin.className='pin';r.prepend(box.querySelector('.inng'));box.append(pin);pin.append(r);box.classList.add('lengja');delete box.dataset.flow;
-  const fit=()=>{r.far=Math.max(0,r.offsetWidth-innerWidth);r.hold=innerHeight*.1;box.style.height=`calc(100svh + ${r.far/1.35+r.hold*2}px)`};fit();new ResizeObserver(fit).observe(r);addEventListener('resize',fit);
+  const fit=()=>{r.far=Math.max(0,r.offsetWidth-innerWidth);r.hold=pin.offsetHeight*.1;box.style.height=`calc(100svh + ${r.far/1.35+r.hold*2}px)`};fit();new ResizeObserver(fit).observe(r);addEventListener('resize',fit);
   let px=null,far=0,v=0;const move=d=>{const a=box.getBoundingClientRect().top+scrollY;scrollTo({top:clamp(scrollY+d,Math.min(a,scrollY),Math.max(a+r.far/1.35+r.hold*2,scrollY)),behavior:'instant'})};const pull=x=>{const d=(x-px)/1.35;px=x;far+=Math.abs(d);v=clamp(v*.6+d*.4,-40,40);if(far>6)pin.classList.add('dreg');move(-d)};
   const drop=()=>{if(px===null)return;px=null;pin.classList.remove('dreg');const glide=()=>{if(px!==null||Math.abs(v)<.5)return;move(-v);v*=.94;requestAnimationFrame(glide)};if(far>6)glide()};
   pin.onpointerdown=e=>{if(e.pointerType==='mouse'&&!e.button){px=e.clientX;far=v=0}};addEventListener('pointermove',e=>{if(px!==null&&e.pointerType==='mouse')pull(e.clientX)});addEventListener('pointerup',e=>{if(e.pointerType==='mouse')drop()});
@@ -1109,12 +1109,12 @@ const early=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)
 for(const t of $$('.tilt'))t.onpointermove=e=>{if(e.pointerType==='touch'||still)return;const r=t.getBoundingClientRect(),b=t.firstElementChild.style;b.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');b.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')},t.onpointerleave=()=>t.firstElementChild.removeAttribute('style');
 
 // viewer
-const shots=ALL.map(([n,d,s])=>[`photos/${n}.jpg`,s,d,n]);
+const shots=ALL.map(([n,d,s,alt])=>[`photos/${n}.jpg`,s,d,n,s||alt]);
 const dlg=$('#syna'),rail=$('#rail');
 const film=$('#filma');let at=-1;
-const mark=()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i===at||!film.children[i])return;film.children[at]?.classList.remove('on');at=i;const b=film.children[i];b.classList.add('on');film.scrollTo({left:b.offsetLeft+b.offsetWidth/2-film.clientWidth/2,behavior:still?'auto':'smooth'})};
+const mark=()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth),first=at<0;if(i===at||!film.children[i])return;film.children[at]?.classList.remove('on');at=i;const b=film.children[i];b.classList.add('on');film.scrollTo({left:b.offsetLeft+b.offsetWidth/2-film.clientWidth/2,behavior:still||first?'auto':'smooth'})};
 rail.onscroll=mark;
-const open=src=>{if(!rail.children.length){rail.innerHTML=shots.map(([s,a,d])=>`<figure><img loading="lazy" src="${s}" alt="${a}"><figcaption><b>${d}</b>${a}</figcaption></figure>`).join('');shots.forEach(([,a,,n],i)=>{const b=document.createElement('button');b.ariaLabel=a;b.style.aspectRatio=ratio(n);b.innerHTML=`<img loading="lazy" src="photos/s/${n}.jpg" alt="">`;b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth});film.append(b)});if(en)requestAnimationFrame(swap)}dlg.showModal();document.documentElement.style.overflow='hidden';at=-1;rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth;mark()};
+const open=src=>{if(!rail.children.length){rail.innerHTML=shots.map(([s,a,d,,alt])=>`<figure><img loading="lazy" src="${s}" alt="${alt}"><figcaption><b>${d}</b>${a}</figcaption></figure>`).join('');shots.forEach(([,,,n,a],i)=>{const b=document.createElement('button');b.ariaLabel=a;b.style.aspectRatio=ratio(n);b.innerHTML=`<img loading="lazy" src="photos/s/${n}.jpg" alt="">`;b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth});film.append(b)});if(en)requestAnimationFrame(swap)}dlg.showModal();document.documentElement.style.overflow='hidden';at=-1;rail.scrollLeft=shots.findIndex(s=>s[0]===src)*rail.clientWidth;mark()};
 const step=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:still?'auto':'smooth'});
 $('#loka').onclick=()=>dlg.close();$('#fyrri').onclick=()=>step(-1);$('#naesta').onclick=()=>step(1);dlg.onclose=()=>document.documentElement.style.overflow='';
 dlg.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};

@@ -125,6 +125,24 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media(min-aspect-ratio:11/10){#sopi .film{inset:3svh auto auto 50%;height:94svh;width:52.9svh;overflow:hidden;border-radius:26px;clip-path:none;transform:translate3d(-50%,0,0) scale(calc(.6 + .4*var(--e)))}#sopi .pin p{bottom:calc(17svh + 11.5vw)}}
 @media(max-width:700px){#sopi h2{font-size:15vw}}
 
+/* guest book */
+#gestabok h2{grid-column:1/-1;font-size:min(16vw,230px);margin-left:-.05em;color:var(--red)}
+#gestabok form{grid-column:1/7;display:grid;gap:22px;margin-top:3vw;position:relative}
+#gestabok form p{font-size:clamp(18px,1.5vw,21px);max-width:25em}
+#gestabok label{display:grid;gap:2px;font-weight:700}
+#gestabok input,#gestabok textarea{width:100%;border:0;border-radius:0;background:none;color:#22307a;font:600 30px/44px Caveat,cursive;padding:0 2px;resize:none}
+#gestabok input{height:46px;border-bottom:2px solid #4d0b1440}
+#gestabok textarea{display:block;height:176px;background:repeating-linear-gradient(#0000 0 42px,#4d0b1440 42px 44px) local}
+#gestabok input:focus-visible,#gestabok textarea:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+#gestabok form button{justify-self:start;min-height:58px;padding:0 34px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:20px;letter-spacing:-.02em;transition:transform .4s var(--ease)}
+#gestabok form button:hover{transform:scale(1.05)}#gestabok form button:disabled{opacity:.6;transform:none}
+#gestabok .gildra{position:absolute;left:-9999px}
+#gestabok [role=status]{font-weight:700;max-width:25em}
+.kvedjur{grid-column:8/13;margin:3vw 0 0;padding:0;list-style:none;display:grid;gap:30px;max-height:min(640px,76svh);overflow-y:auto}
+.kvedjur:empty{display:none}
+.kvedjur li{color:#22307a;font:600 clamp(26px,2.2vw,32px)/1.15 Caveat,cursive;white-space:pre-line;overflow-wrap:anywhere}
+.kvedjur b{display:block;margin-top:6px;color:#4d0b14;font:700 17px/1.4 'Familjen Grotesk',system-ui,sans-serif}
+
 /* San Francisco */
 #sf{padding:16vh 0 20vh;overflow:clip}
 #sf h2{font-size:23vw;white-space:nowrap;transform:translate3d(calc(18vw - var(--p)*75vw),0,0);color:#e04a22}
@@ -251,7 +269,7 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
  #sf h2{font-size:34vw}.duo>:last-child{translate:0 calc((.5 - var(--p))*-40px + 40px)}
  .iris+h2{font-size:15vw}
  .col>*{grid-column:1/-1!important;margin:0!important}.col>.half{grid-column:span 6!important}.col>.right{grid-column:5/-1!important}
- .col>*{translate:none}
+ .col>*{translate:none}#gestabok form{margin-top:18px!important}.kvedjur{margin-top:40px!important;max-height:none}
  .track{padding-left:max(5vw,22px)}.track h2{font-size:23vw}#heima .kaffi{margin-top:90px!important}.land{bottom:100px}.road{height:112px}#bill{bottom:70px}
  #heima .rod{grid-row:auto!important}#haust .sky{height:38.5%}#haust h2{font-size:38vw}#haust .sky h2{transform:translate3d(0,calc(var(--p)*30%),0)}
 
@@ -557,6 +575,19 @@ dialog>button{position:absolute;z-index:2;width:48px;height:48px;border-radius:5
  <div class="stack" style="grid-column:1/10;margin-top:4vw"><div class="big">Kakó í bænum og jólagleði í sparifötunum</div><p>Og nú eru jólin að koma.</p></div>
 </div></section>
 
+<section class="stage" id="gestabok" data-flow data-bg="#fbf1e2" data-snow="0" data-rest=".5" hidden><div class="wrap col">
+ <h2>Gestabók</h2>
+ <form>
+  <p>Skrifið okkur endilega kveðju. Hún birtist hér á síðunni.</p>
+  <label><span>Nafn</span><input name="nafn" required maxlength="80" autocomplete="name"></label>
+  <label><span>Kveðja</span><textarea name="kvedja" required maxlength="600"></textarea></label>
+  <label class="gildra" aria-hidden="true">Vefsíða<input name="vefur" tabindex="-1" autocomplete="off"></label>
+  <button>Senda kveðju</button>
+  <div role="status"></div>
+ </form>
+ <ul class="kvedjur" tabindex="0" aria-label="Kveðjur frá gestum"></ul>
+</div></section>
+
 <section class="stage" id="lok" data-flow data-bg="#a51622" data-ink="#ffffff" data-snow="1.3" data-rest="1">
  <h2>Sjáumst<br>á nýju ári</h2>
  <p class="hint">Dragðu myndirnar til, eða hristu allt saman.</p>
@@ -751,6 +782,16 @@ Og nú eru jólin að koma.|And now Christmas is coming.
 Sjáumst|See you
 á nýju ári|next year
 Dragðu myndirnar til, eða hristu allt saman.|Drag the photos around, or shake it all up.
+Gestabók|Guest book
+Skrifið okkur endilega kveðju. Hún birtist hér á síðunni.|Please leave us a message. It will appear here on the page.
+Nafn|Name
+Kveðja|Message
+Vefsíða|Website
+Senda kveðju|Send message
+Sendi…|Sending…
+Takk fyrir kveðjuna!|Thank you for your message!
+Ekki tókst að senda kveðjuna. Prófaðu aftur eftir smástund.|Your message could not be sent. Please try again in a moment.
+Kveðjur frá gestum|Messages from guests
 Hrista|Shake
 Jólakveðja, Hugi, Júlía, Vakur, Eyja og Högna|Merry Christmas from Hugi, Júlía, Vakur, Eyja and Högna
 Á skautum undir ljósunum|Skating under the lights
@@ -1036,6 +1077,16 @@ for(const r of $$('.rima')){
  addEventListener('pointerup',()=>{if(px===null)return;px=null;const glide=()=>{if(px!==null)return;r.scrollLeft-=v;v*=.93;Math.abs(v)>.6&&!still?requestAnimationFrame(glide):r.classList.remove('dreg')};far>6?glide():r.classList.remove('dreg')});
  r.addEventListener('click',e=>{if(far>6){e.stopPropagation();e.preventDefault()}far=0},true)}
 
+// guest book: greetings live in a Google Sheet, where a tick hides one. Without an address the chapter is left out
+const GESTABOK='https://script.google.com/macros/s/AKfycbyrafDptOncX546Q7e4CmbHALYBt5OlwzRHwQa6VuQhgNXDeg__R1GL9zfl-W5JlGvV/exec';
+if(GESTABOK){const box=$('#gestabok'),form=box.querySelector('form'),list=box.querySelector('ul'),status=box.querySelector('[role=status]'),send=form.querySelector('button');let msg='';
+ const say=s=>status.textContent=t(msg=s),note=({nafn,kvedja})=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=nafn;li.append(kvedja,b);return li};redo.push(()=>say(msg));box.hidden=false;
+ fetch(GESTABOK).then(r=>r.json()).then(all=>list.append(...all.map(note))).catch(()=>{});
+ form.onsubmit=async e=>{e.preventDefault();if(send.disabled)return;send.disabled=true;say('Sendi…');const mine=Object.fromEntries(new FormData(form));
+  try{const r=await(await fetch(GESTABOK,{method:'POST',body:JSON.stringify(mine)})).json();if(!r.ok)throw 0;if(!r.falin){list.prepend(note(mine));list.scrollTop=0}form.reset();say('Takk fyrir kveðjuna!')}
+  catch{say('Ekki tókst að senda kveðjuna. Prófaðu aftur eftir smástund.')}send.disabled=false}}
+else $('#gestabok').remove();
+
 // scroll progress, eased, handed to CSS as --p
 const stages=$$('.stage').map(el=>({el,flow:'flow'in el.dataset,p:-1,q:0,to:0,rima:el.querySelector('.lengja .rima'),top:0,h:1}));
 let vh=innerHeight,snowAt=0,leafTo=0,leafNow=0,snowTo=1,snowNow=1,wind=0,burst=0,cur=null;
@@ -1159,7 +1210,7 @@ $('#hrista').onclick=()=>{if(!still)burst=2.6;spread=1;for(const o of P){o.free=
 
 // language: swap every text and description in place, and put the Icelandic back exactly as it was
 const was=new Map(),mal=$('#mal'),title=document.title,h1=$('#jol h1');let ordIs,h1Is;
-const swap=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(!n.data.trim()||was.has(n)||n.parentElement.closest('script,style,#mal,#ord,#jol h1,.names'))continue;const e=inEnglish(n.data);if(e!==n.data){was.set(n,[n.data,e]);n.data=e}}
+const swap=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(!n.data.trim()||was.has(n)||n.parentElement.closest('script,style,#mal,#ord,#jol h1,.names,.kvedjur'))continue;const e=inEnglish(n.data);if(e!==n.data){was.set(n,[n.data,e]);n.data=e}}
  for(const el of $$('[alt],[aria-label],[title]'))for(const a of ['alt','aria-label','title']){const v=el.getAttribute(a);if(!v||was.get(el)?.[a])continue;const e=inEnglish(v);if(e!==v){was.set(el,{...was.get(el),[a]:v});el.setAttribute(a,e)}}};
 const speak=on=>{if(on===en)return;en=on;if(on)count('á ensku');document.documentElement.lang=on?'en':'is';document.title=t(title);
  if(on){ordIs=ord.innerHTML;h1Is=h1.innerHTML;ord.innerHTML=split(t(ord.textContent));h1.innerHTML=letters('Merry',0)+' <br>'+letters('Christmas',6);swap()}

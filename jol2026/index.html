@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .naer .world,.naer .part .ph,.part.naer .ph,.part.naer h2 span,.naer .col>*,.naer .duo>*,#sf.naer h2,.naer .sky>*{will-change:transform}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
 @media(hover:hover){.ph:not(.bid):hover img{transform:scale(1.035);transition-delay:0s}}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#snow{position:fixed;inset:0;width:100%;height:100vh;pointer-events:none;z-index:0}
 /* the same snow again inside scenes that cover the page, behind the people cut out of the photo */
 .fjuk{position:absolute;left:50%;top:0;width:100vw;height:100vh;height:100svh;pointer-events:none;transform:translate3d(-50%,calc(var(--p)*var(--pan,0px)*-1),0)}
 
@@ -1091,8 +1091,10 @@ else $('#gestabok').remove();
 
 // scroll progress, eased, handed to CSS as --p
 const stages=$$('.stage').map(el=>({el,flow:'flow'in el.dataset,p:-1,q:0,to:0,rima:el.querySelector('.lengja .rima'),top:0,h:1}));
-let vh=innerHeight,snowAt=0,leafTo=0,leafNow=0,snowTo=1,snowNow=1,wind=0,burst=0,cur=null;
-const measure=()=>{vh=innerHeight;for(const s of stages){const r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height}};
+// the height of a pinned screen, not innerHeight: that one changes each time a phone's address bar grows or shrinks, and everything would jump
+const pinned=$('.pin'),height=()=>pinned.offsetHeight||innerHeight;
+let vh=height(),snowAt=0,leafTo=0,leafNow=0,snowTo=1,snowNow=1,wind=0,burst=0,cur=null;
+const measure=()=>{vh=height();for(const s of stages){const r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height}};
 new ResizeObserver(measure).observe(document.body);addEventListener('resize',measure);
 const chapters=stages.filter(s=>s.el.dataset.name),dock=$('#dock'),label=dock.querySelector('b');
 chapters.forEach(s=>{const b=document.createElement('button');b.ariaLabel=s.el.dataset.name;b.title=s.el.dataset.name;b.onclick=()=>{const top=s.top+(s.flow||s.rima?0:(s.h-vh)*(s.el.id==='hogna'?.02:.35));if(Math.abs(top-scrollY)<vh*3||still||!document.startViewTransition)return scrollTo({top,behavior:still?'auto':'smooth'});document.startViewTransition(()=>{scrollTo({top,behavior:'instant'});return new Promise(r=>setTimeout(r,90))})};dock.append(b);s.b=b});
@@ -1111,12 +1113,12 @@ const frame=t=>{
  dock.classList.toggle('off',!ch);
  $('#mal').classList.toggle('off',now!==stages[0]&&now!==stages[1]&&now!==stages.at(-1));
  if(ch&&label.textContent!==t_(ch.el.dataset.name)){label.textContent=t_(ch.el.dataset.name);for(const c of chapters){c.b.classList.toggle('on',c.top<=ch.top);c.b.ariaCurrent=c===ch}}
- flakes();for(const l of copies){const on=!still&&!blank&&y<l.s.top+l.s.h&&y+vh>l.s.top;if(!on&&l.blank)continue;l.x.clearRect(0,0,W*2,H*2);if(on)l.x.drawImage(c,0,0);l.blank=!on}if(y+vh*1.5>stages.at(-1).top)piles();requestAnimationFrame(frame)};
+ flakes();for(const l of copies){const on=!still&&!blank&&y<l.s.top+l.s.h&&y+H>l.s.top;if(!on&&l.blank)continue;l.x.clearRect(0,0,W*2,H*2);if(on)l.x.drawImage(c,0,0);l.blank=!on}if(y+vh*1.5>stages.at(-1).top)piles();requestAnimationFrame(frame)};
 const light=p=>{const n=p*1.45*words.length+3;words.forEach((w,i)=>w.classList.toggle('dim',i>n));names.classList.toggle('off',p<.62)};
 
 // snow that leans away from the pointer
 const c=$('#snow'),x=c.getContext('2d'),copies=$$('.fjuk').map(o=>({o,x:o.getContext('2d'),s:stages.find(s=>s.el.contains(o)),blank:true}));let W,H,mx=-999,my=-999,lx=0;
-const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const o of [c,...copies.map(l=>l.o)]){o.width=W*d;o.height=H*d}x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);const w=innerWidth,h=c.offsetHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;c.width=W*d;c.height=H*d;for(const{o}of copies){o.width=W*d;o.height=(o.offsetHeight||H)*d}x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
 const N=Math.min(190,innerWidth/6+60|0),F=Array.from({length:N},(_,i)=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,vx:0,vy:0,k:i/N,a:Math.random()*7}});
 addEventListener('pointermove',e=>{wind=clamp(wind+(e.clientX-lx)*.004,-3,3);lx=mx=e.clientX;my=e.clientY;if(e.pointerType==='mouse'&&scrollY<vh*2)$('#jol').style.setProperty('--mx',(e.clientX/W*2-1).toFixed(3))},{passive:true});
 let blank=false;
